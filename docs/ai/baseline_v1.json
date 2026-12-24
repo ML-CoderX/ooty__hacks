@@ -1,0 +1,4081 @@
+{
+  "schema_version": 1,
+  "baseline_id": "shola-fieldpack-v4-development-baseline-v1",
+  "status": "retrospective_development",
+  "scope": {
+    "authorization": "Documentation and in-memory read-only audit",
+    "snapshot": ".shola/fieldpack-v4/result.json",
+    "simulated_snapshot": ".shola/pairing-drill/result.json",
+    "model_sources_in_project": "ORCHESTRATE.md",
+    "dataset_source_ids": {
+      "western_ghats": "https://doi.org/10.5281/zenodo.16881041",
+      "esc50": "https://github.com/karolpiczak/ESC-50",
+      "caltech_camera_traps": "https://lila.science/datasets/caltech-camera-traps",
+      "ssw60": "https://github.com/visipedia/ssw60",
+      "mammalps_v3": "https://doi.org/10.5281/zenodo.15588220"
+    }
+  },
+  "evaluation_definitions": {
+    "acoustic_cohort": "All audio includes Western Ghats and ESC rain. Primary labelled cohort excludes flagged recordings and requires at least one mapped, nonempty positive-overlap source code. Single/multi is based on distinct mapped codes.",
+    "top_k_agreement": "Any exact annotated mapped eBird code in top k saved non-environment predictions. Per-species measures require that specific code. Accepted-only uses status known.",
+    "camera": "Case-insensitive category agreement for saved top prediction; aliases raccoon=northern raccoon and empty=blank. Stored known means accepted; background is reported separately.",
+    "environmental": "Rain windows identified by local ESC metadata category; this is routing behavior over controls, with no rain class in the 16 environment-routing labels.",
+    "quality_saturation": "Saved quality exactly equal to 1.",
+    "discovery": {
+      "targets": "Saved trial order; supported eBird code with at least five labelled unflagged windows, at most 20. This snapshot produced ten.",
+      "mask": "Look up the maximum saved non-environment score after removing predictions matching target code; recompute audio outcome. Whole-output verification uses same exclusion and rounds maximum to 5 decimals.",
+      "shola": "Recluster exact unfamiliar pool. Sort descending by capped eligible site-days, then quality minus masked score. Take first per group. Prioritize first group per recording then other groups in order. Enforce one singleton in first five when available.",
+      "lowest_raw": "Sort ascending by score across all unflagged audio including rain and background. Keep snapshot row order on ties.",
+      "lowest_non_background": "Same sort after excluding post-mask background.",
+      "lowest_same_pool": "Same sort on exactly the Shola unfamiliar pool.",
+      "lowest_recording_diverse_same_pool": "Use exactly the Shola pool sorted by score, first observation per recording SHA-256 followed by remaining observations in that order.",
+      "random_same_pool": "Uniform samples without replacement from same unfamiliar pool; exact hit probability 1 - C(N-K,b)/C(N,b), b=min(5,N). First hit distribution at r is C(N-r,K-1)/C(N,K). No samples drawn.",
+      "positive": "Target annotation overlaps reviewed window. Multiple target trials can share one window or recording.",
+      "hit_at_5": "Binary target hit in at most five reviewed windows; random reports expectation instead.",
+      "first_hit_rank": "One-based position within the review budget; null when no hit or not observed.",
+      "background_reviews": "Reviewed windows routed to background after masking. This is the decision status, not an independent expert noise assessment."
+    },
+    "clusters": "Connected components of normalized same-modality embeddings at audio cosine >=0.81 and image cosine >=0.76; singleton observations remain separate. Cohesion is mean off-diagonal cosine. Flagged rows can participate in geometry and contribute zero site-day support.",
+    "multimodal": "Count unique audio-to-image metadata edges from audio rows, and track provenance-confirmed synchronized observations separately. The sensor drill is explicitly simulated.",
+    "unknown_claim": "Post-hoc label suppression of a pretrained model. No independent regional or unseen-species performance estimate."
+  },
+  "runtime": {
+    "python": "3.13.17",
+    "uv": "0.13.5",
+    "pytest": "9.2.0",
+    "node": "24.21.0",
+    "onnxruntime": "1.32.0",
+    "backend": "CPUExecutionProvider",
+    "physical_memory_bytes": 16597598208,
+    "logical_processors": 14,
+    "cpu": "Intel Core Ultra 5 135U",
+    "gpu_observed": "Intel Graphics",
+    "system_drive_free_bytes_at_inspection": 51438788608,
+    "git_initialized": false,
+    "embedding_dimensions": {
+      "acoustic": 1280,
+      "visual": 384
+    },
+    "acoustic_label_count": 11725,
+    "visual_label_count": 2498,
+    "file_sizes_bytes": {
+      "models/bird.onnx": 72317224,
+      "models/labels.csv": 8007144,
+      "models/species.onnx": 112297037,
+      "models/species.txt": 255693,
+      "models/dino.onnx": 24427763
+    }
+  },
+  "source_sha256": {
+    ".shola/fieldpack-v4/result.json": "e1f5269bd9f7d2d94563aa6debe853963a70b29ea1f67fc547a262c88a7bc358",
+    ".shola/pairing-drill/result.json": "3a7becdd8e2bdbb7d9babbd41abad5becc51b3bf5e6d17836362c04385f74d50",
+    "analysis_core.py": "9859e16926bbb386a8386d241b8112c9aa113884cebc06dc41f5b9eaf76d491e",
+    "app.py": "4f5ec6b2f51d284e5db1a11fed0cf5c08f0730b47ad4fb120d1507fe760c0a4f",
+    "engine.py": "8d62a60f1cad0d1d1d8b83ecf1f486b490c064442e62ab54308982ba330ad9bc",
+    "FieldPack/annotation.csv": "2fbcf5b2153933955458f53f789af5dfc98dab403fe21590c1ce32f580510835",
+    "FieldPack/cameras.csv": "55fbfbc61f807f82d73cc5eaad49aedb9ae6b3cc7217a81b5293b9100d8fbee0",
+    "FieldPack/noise.csv": "d177c2504f4d704dc695bcfefe100a4fdc84737206571e832b30a29d0030895f",
+    "FieldPack/species.csv": "88384c9a4bda39a10e1d73ac526c865e684946c00e9c47c1cde0a459fd4ea5db",
+    "models/bird.onnx": "feadeccc84feb021aeb9c51ec5288f6f5bd7065fe3773e2d48a69ea8a26b412a",
+    "models/dino.onnx": "7cfc69bd1874d20b9dbecdab057f21aeac7b90c2f560bd0fb66af86c78024f62",
+    "models/labels.csv": "88d976477fac81127ac8ac4c215c37749d0a6537944112ea606d321317cb7640",
+    "models/species.onnx": "236f5be75be4781627b6d077dfdac541f173f11a38c2cb55836617950c556936",
+    "models/species.txt": "e0c41415d9b29dfd6d2e2494205d1197d28595cc6f69cb129495f9827155547e",
+    "PS2_BEYOND_THE_CANOPY.pdf": "baf7e95634044a6f28c3346237ce5c7ec714ebfdfc9a59a6bd1c23f6702a0c1a",
+    "pyproject.toml": "df1b258c641aa6172795110715973eb175855c64f6f0240bcd15d212d7c02915",
+    "tests/projector.py": "7516fb3f724ff9355353586b0172353046e46cc5bdfbe13da79b58590a4f2c41",
+    "tests/test_app.py": "99eb5635749e6dda85555bd33dde153306799476bfa882a66c8ae36747ccb40e",
+    "tests/test_camera.py": "e23fe7ab0580c6be49065856cfc224dc831f6939b8674176a365accd61178563",
+    "tests/test_contrast.py": "47f727a4c721a377104e5e687d3ccf7f687d04929a47c5beb9c487f5ee864367",
+    "tests/test_desk.py": "23190571b8a9aaef1e296a1dab7c6cc8b2fbc0f35962db4e78d7b55b316acc29",
+    "tests/test_drill.py": "29f9538ce137947748b79b01f0f1da0f9f19e7145499293c100a0884ed6181c9",
+    "tests/test_engine.py": "d10eadedbe00a54268a82a9d9f4af6d11f32ad127af566e75a74f6a910d6218e",
+    "tests/test_handoff.py": "a08936f86af4a44b91c0462a38da231e4cf67f068350fa5c7a84caa66f808873",
+    "tests/test_judge.py": "f079f83285983624cdb9de1ac34cea4deb872e4eadef2a67e317e80ac9f95df0",
+    "tests/test_noise.py": "81d5eb3d680f079ecf01649225e26cf7bf34ebdae50553a8aa3d64e5d820a30b",
+    "tests/test_signals.mjs": "3e7d5e78d777899d499e60c9238df8e3d3f62ff2cdc256967bfa25eaece30de7",
+    "tests/test_trials.py": "fbd14cbb5fe0e4afb65d58823a6f34e9ae7bc7b03dd6324c2beeb3afae4c0e97",
+    "tests/test_web.py": "0706b5b4d401c7caa236472a9e4ae6e4a86cafb711e3403f643392cd5662c1c5",
+    "tests/tour.mjs": "3d9f5a599a5908ecf3f1be9784999da836d0f1c1a5214437b81002eaa917504c",
+    "uv.lock": "6572ddc48917d2870f3ffb950ebc909746538c839ea83044410aadc1575e231d",
+    "web/desk.js": "03e1898b098b11a566a7fdc87ad81848d6c3b26907a72f925ee8273296b0cac1",
+    "web/field.css": "b311793066c5e61243c950456aeee44fdbf4cc8a5b13f06c0c04e3d81f32c873",
+    "web/index.html": "819102b97b080da0a8d269a02d3a84c503c0d50719b4e0b3daf41b608cc8354c",
+    "web/shola.png": "0fe46ae0558c1c8acba246020ca7ddf2b66df8e25430faa552b942b850525d76",
+    "web/signals.mjs": "b160f6adebb0afb12505fbce668ac1d439bc667ed8a79b84ac2337ba4afbee8c",
+    "web/style.css": "0dfc59338a341676fc233a534f2f11671b1bb1550f43a404362348ea70d907dc",
+    "work/annotation.csv": "32b69e28270bad267ac35af6f11e2cb41c464677e5277b7f8790b5d517e1845b",
+    "work/caltech/caltech_images_20210113.json": "0ed31a7371effe1938bdcc5817713ef35c21b868e9974be000fbb7886b95a34c",
+    "work/esc.csv": "ca660da60191a97de289983a05821c9382d852a38a2ba8428980816b68cf6246",
+    "work/index.json": "6e6d9ddb31ad2db228eb571e019fd695ab153d6c537e472470df9100505df4dc",
+    "work/species.csv": "88384c9a4bda39a10e1d73ac526c865e684946c00e9c47c1cde0a459fd4ea5db"
+  },
+  "acoustic": {
+    "windows": 830,
+    "recordings": 14,
+    "western_ghats_windows": 820,
+    "western_ghats_recordings": 9,
+    "unflagged_windows": 530,
+    "flagged_windows": 300,
+    "all_accepted": 314,
+    "unflagged_accepted": 269,
+    "all_mapped_labelled": {
+      "n": 235,
+      "top1": 46,
+      "top5": 93,
+      "accepted": 101,
+      "accepted_top1": 40,
+      "accepted_top5": 64,
+      "statuses": {
+        "known": 101,
+        "unfamiliar": 114,
+        "ambiguous": 20
+      }
+    },
+    "unflagged_mapped_labelled": {
+      "n": 199,
+      "top1": 39,
+      "top5": 81,
+      "accepted": 90,
+      "accepted_top1": 35,
+      "accepted_top5": 58,
+      "statuses": {
+        "known": 90,
+        "unfamiliar": 92,
+        "ambiguous": 17
+      }
+    },
+    "unflagged_single_label": {
+      "n": 139,
+      "top1": 13,
+      "top5": 41,
+      "accepted": 48,
+      "accepted_top1": 12,
+      "accepted_top5": 23,
+      "statuses": {
+        "known": 48,
+        "unfamiliar": 81,
+        "ambiguous": 10
+      }
+    },
+    "unflagged_multi_label": {
+      "n": 60,
+      "top1": 26,
+      "top5": 40,
+      "accepted": 42,
+      "accepted_top1": 23,
+      "accepted_top5": 35,
+      "statuses": {
+        "known": 42,
+        "unfamiliar": 11,
+        "ambiguous": 7
+      }
+    },
+    "unflagged_labelled_unfamiliar": 92,
+    "truth_nonempty_windows": 265,
+    "truth_nonempty_unflagged": 202,
+    "labelled_recordings": 6,
+    "labelled_sites": 5,
+    "flagged_files": [
+      "WGH_0184_001_20181202_132000.flac",
+      "WGH_0185_001_20181202_133000.flac",
+      "WGH_0186_001_20181202_135000.flac"
+    ],
+    "species": [
+      {
+        "code": "mawthr1",
+        "name": "Malabar Whistling-Thrush",
+        "support": 137,
+        "recordings": 5,
+        "sites": 5,
+        "site_days": 5,
+        "top1": 10,
+        "top5": 29,
+        "accepted": 55,
+        "accepted_top1": 7,
+        "accepted_top5": 16,
+        "unfamiliar": 74
+      },
+      {
+        "code": "gyhcaf1",
+        "name": "Gray-headed Canary-Flycatcher",
+        "support": 73,
+        "recordings": 1,
+        "sites": 1,
+        "site_days": 1,
+        "top1": 29,
+        "top5": 52,
+        "accepted": 54,
+        "accepted_top1": 28,
+        "accepted_top5": 43,
+        "unfamiliar": 10
+      },
+      {
+        "code": "grewar3",
+        "name": "Greenish Warbler",
+        "support": 11,
+        "recordings": 1,
+        "sites": 1,
+        "site_days": 1,
+        "top1": 0,
+        "top5": 7,
+        "accepted": 11,
+        "accepted_top1": 0,
+        "accepted_top5": 7,
+        "unfamiliar": 0
+      },
+      {
+        "code": "kerlau2",
+        "name": "Palani Laughingthrush",
+        "support": 9,
+        "recordings": 2,
+        "sites": 1,
+        "site_days": 2,
+        "top1": 0,
+        "top5": 2,
+        "accepted": 3,
+        "accepted_top1": 0,
+        "accepted_top5": 0,
+        "unfamiliar": 4
+      },
+      {
+        "code": "plaflo1",
+        "name": "Nilgiri Flowerpecker",
+        "support": 8,
+        "recordings": 1,
+        "sites": 1,
+        "site_days": 1,
+        "top1": 0,
+        "top5": 0,
+        "accepted": 0,
+        "accepted_top1": 0,
+        "accepted_top5": 0,
+        "unfamiliar": 6
+      },
+      {
+        "code": "plhpar1",
+        "name": "Plum-headed Parakeet",
+        "support": 8,
+        "recordings": 1,
+        "sites": 1,
+        "site_days": 1,
+        "top1": 0,
+        "top5": 0,
+        "accepted": 2,
+        "accepted_top1": 0,
+        "accepted_top5": 0,
+        "unfamiliar": 4
+      },
+      {
+        "code": "crbsun2",
+        "name": "Crimson-backed Sunbird",
+        "support": 7,
+        "recordings": 1,
+        "sites": 1,
+        "site_days": 1,
+        "top1": 0,
+        "top5": 1,
+        "accepted": 3,
+        "accepted_top1": 0,
+        "accepted_top5": 1,
+        "unfamiliar": 4
+      },
+      {
+        "code": "rewbul",
+        "name": "Red-whiskered Bulbul",
+        "support": 7,
+        "recordings": 1,
+        "sites": 1,
+        "site_days": 1,
+        "top1": 0,
+        "top5": 2,
+        "accepted": 5,
+        "accepted_top1": 0,
+        "accepted_top5": 2,
+        "unfamiliar": 1
+      },
+      {
+        "code": "lblwar1",
+        "name": "Large-billed Leaf Warbler",
+        "support": 6,
+        "recordings": 2,
+        "sites": 2,
+        "site_days": 2,
+        "top1": 0,
+        "top5": 0,
+        "accepted": 2,
+        "accepted_top1": 0,
+        "accepted_top5": 0,
+        "unfamiliar": 2
+      },
+      {
+        "code": "yebbul3",
+        "name": "Yellow-browed Bulbul",
+        "support": 6,
+        "recordings": 1,
+        "sites": 1,
+        "site_days": 1,
+        "top1": 0,
+        "top5": 0,
+        "accepted": 2,
+        "accepted_top1": 0,
+        "accepted_top5": 0,
+        "unfamiliar": 4
+      },
+      {
+        "code": "barfly1",
+        "name": "Black-and-orange Flycatcher",
+        "support": 3,
+        "recordings": 1,
+        "sites": 1,
+        "site_days": 1,
+        "top1": 0,
+        "top5": 0,
+        "accepted": 2,
+        "accepted_top1": 0,
+        "accepted_top5": 0,
+        "unfamiliar": 1
+      },
+      {
+        "code": "orhthr1",
+        "name": "Orange-headed Thrush",
+        "support": 2,
+        "recordings": 1,
+        "sites": 1,
+        "site_days": 1,
+        "top1": 0,
+        "top5": 0,
+        "accepted": 1,
+        "accepted_top1": 0,
+        "accepted_top5": 0,
+        "unfamiliar": 1
+      }
+    ],
+    "unflagged_differently_labelled_temporal_overlap": 33,
+    "unflagged_multiple_threshold_predictions": 61,
+    "statuses": {
+      "ambiguous": 62,
+      "background": 8,
+      "known": 314,
+      "unfamiliar": 446
+    },
+    "quality": {
+      "n": 830,
+      "at_1": 653,
+      "at_0": 0,
+      "min": 0.012,
+      "max": 1,
+      "median": 1
+    },
+    "western_ghats_quality": {
+      "n": 820,
+      "at_1": 653,
+      "at_0": 0,
+      "min": 0.356,
+      "max": 1,
+      "median": 1
+    },
+    "csv_truth_disagreements": 0,
+    "unflagged_western_ghats_windows": 520,
+    "all_multiple_threshold_predictions": 63,
+    "flagged_unfamiliar_windows": 239,
+    "flagged_mapped_labelled_windows": 36,
+    "all_mapped_labelled_windows_including_flags": 235
+  },
+  "camera": {
+    "n": 16,
+    "correct": 12,
+    "statuses": {
+      "known": 11,
+      "ambiguous": 3,
+      "unfamiliar": 0,
+      "background": 2
+    },
+    "by_category": [
+      {
+        "category": "bobcat",
+        "n": 4,
+        "statuses": {
+          "known": 3,
+          "ambiguous": 1,
+          "unfamiliar": 0,
+          "background": 0
+        },
+        "top_predictions": {
+          "Bobcat": 3,
+          "Blank": 1
+        },
+        "correct": 3
+      },
+      {
+        "category": "coyote",
+        "n": 4,
+        "statuses": {
+          "known": 4,
+          "ambiguous": 0,
+          "unfamiliar": 0,
+          "background": 0
+        },
+        "top_predictions": {
+          "Coyote": 4
+        },
+        "correct": 4
+      },
+      {
+        "category": "empty",
+        "n": 4,
+        "statuses": {
+          "known": 0,
+          "ambiguous": 2,
+          "unfamiliar": 0,
+          "background": 2
+        },
+        "top_predictions": {
+          "Bobcat": 1,
+          "Rabbit And Hare Family": 1,
+          "Human": 1,
+          "Blank": 1
+        },
+        "correct": 1
+      },
+      {
+        "category": "raccoon",
+        "n": 4,
+        "statuses": {
+          "known": 4,
+          "ambiguous": 0,
+          "unfamiliar": 0,
+          "background": 0
+        },
+        "top_predictions": {
+          "Northern Raccoon": 4
+        },
+        "correct": 4
+      }
+    ],
+    "quality": {
+      "n": 16,
+      "at_1": 16,
+      "at_0": 0,
+      "min": 1,
+      "max": 1,
+      "median": 1
+    },
+    "images_with_two_half_inferences": 16,
+    "two_side_rule_positive": 0,
+    "sites": 6,
+    "sequences": 16,
+    "accepted_correct": 11
+  },
+  "environmental": {
+    "recordings": 5,
+    "windows": 10,
+    "statuses": {
+      "known": 0,
+      "ambiguous": 3,
+      "unfamiliar": 0,
+      "background": 7
+    },
+    "quality": {
+      "n": 10,
+      "at_1": 0,
+      "at_0": 0,
+      "min": 0.012,
+      "max": 0.447,
+      "median": 0.158
+    },
+    "winning_background_labels": {
+      "Explosion": 1,
+      "Motor vehicle": 2,
+      "Music": 2,
+      "Boat": 1,
+      "Fire": 1,
+      "Engine": 3
+    },
+    "model_environment_classes": [
+      {
+        "name": "Gun",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Chainsaw",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Aircraft",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Boat",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Explosion",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Engine",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Fire",
+        "group": "Geophony"
+      },
+      {
+        "name": "Fireworks",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Hammer",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Motor vehicle",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Music",
+        "group": "Music"
+      },
+      {
+        "name": "Power tool",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Train",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Sawing",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Siren",
+        "group": "Anthropogenic"
+      },
+      {
+        "name": "Vehicle horn",
+        "group": "Anthropogenic"
+      }
+    ]
+  },
+  "discovery": {
+    "review_budget": 5,
+    "trial_count": 10,
+    "unflagged_input_windows": 530,
+    "trial_results": [
+      {
+        "code": "mawthr1",
+        "target": "Malabar Whistling-Thrush",
+        "support": 137,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 213,
+            "positive": 77,
+            "hit_at_5": 1,
+            "first_hit_rank": 1,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": true
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08453,
+                "hit": true
+              },
+              {
+                "id": "495a525fee6589ac-204",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 204,
+                "status": "unfamiliar",
+                "score": 0.04571,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [
+              "WGH_0001_001_20181128_065000.flac"
+            ],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 137,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 4,
+            "selected": [
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              },
+              {
+                "id": "7a03695543a56d61-3",
+                "file": "1-26222-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01421,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-3",
+                "file": "1-50060-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01447,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 137,
+            "hit_at_5": 1,
+            "first_hit_rank": 3,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": true
+              },
+              {
+                "id": "4dc600962b537096-0",
+                "file": "1-29561-A-10.wav",
+                "start_s": 0,
+                "status": "ambiguous",
+                "score": 0.02122,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 213,
+            "positive": 77,
+            "hit_at_5": 1,
+            "first_hit_rank": 2,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": true
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": true
+              },
+              {
+                "id": "495a525fee6589ac-228",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 228,
+                "status": "unfamiliar",
+                "score": 0.02216,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [
+              "WGH_0314_003_20201212_163500.flac"
+            ],
+            "successful_review_reused_windows": []
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 213,
+            "positive": 77,
+            "hit_at_5": 1,
+            "first_hit_rank": 2,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": true
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": true
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08453,
+                "hit": true
+              }
+            ],
+            "successful_review_reused_files": [
+              "WGH_0001_001_20181128_065000.flac"
+            ],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 213,
+            "positive": 77,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0.8967144546614391,
+            "probability_fraction": "711985/793993",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": 2.1750622087075806,
+            "first_hit_probabilities": {
+              "1": 0.3615023474178404,
+              "2": 0.23190716626804855,
+              "3": 0.1483766229677088,
+              "4": 0.0946784165603475,
+              "5": 0.06024990144749387
+            },
+            "background_reviews": 0
+          }
+        }
+      },
+      {
+        "code": "gyhcaf1",
+        "target": "Grey-headed Canary-flycatcher",
+        "support": 73,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 236,
+            "positive": 34,
+            "hit_at_5": 1,
+            "first_hit_rank": 3,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-141",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.00972,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-99",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 99,
+                "status": "unfamiliar",
+                "score": 0.01568,
+                "hit": true
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-204",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 204,
+                "status": "unfamiliar",
+                "score": 0.04571,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [
+              "WGH_0001_001_20181128_065000.flac"
+            ],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 73,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 3,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-141",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.00972,
+                "hit": false
+              },
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              },
+              {
+                "id": "7a03695543a56d61-3",
+                "file": "1-26222-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01421,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 73,
+            "hit_at_5": 1,
+            "first_hit_rank": 4,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-141",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.00972,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-99",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 99,
+                "status": "unfamiliar",
+                "score": 0.01568,
+                "hit": true
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 236,
+            "positive": 34,
+            "hit_at_5": 1,
+            "first_hit_rank": 3,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-141",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.00972,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-99",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 99,
+                "status": "unfamiliar",
+                "score": 0.01568,
+                "hit": true
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 236,
+            "positive": 34,
+            "hit_at_5": 1,
+            "first_hit_rank": 2,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-141",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.00972,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-99",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 99,
+                "status": "unfamiliar",
+                "score": 0.01568,
+                "hit": true
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [
+              "WGH_0001_001_20181128_065000.flac"
+            ],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 236,
+            "positive": 34,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0.543904213007099,
+            "probability_fraction": "264971741/487166186",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": 2.6984275889254166,
+            "first_hit_probabilities": {
+              "1": 0.1440677966101695,
+              "2": 0.12383699963937973,
+              "3": 0.10637280738254414,
+              "4": 0.09130713080046707,
+              "5": 0.07831947857453855
+            },
+            "background_reviews": 0
+          }
+        }
+      },
+      {
+        "code": "grewar3",
+        "target": "Greenish Warbler",
+        "support": 11,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 214,
+            "positive": 0,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-171",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 171,
+                "status": "unfamiliar",
+                "score": 0.01201,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 11,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 2,
+            "selected": [
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-153",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 153,
+                "status": "unfamiliar",
+                "score": 0.01193,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-171",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 171,
+                "status": "unfamiliar",
+                "score": 0.01201,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 11,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-153",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 153,
+                "status": "unfamiliar",
+                "score": 0.01193,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-171",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 171,
+                "status": "unfamiliar",
+                "score": 0.01201,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-165",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 165,
+                "status": "unfamiliar",
+                "score": 0.01356,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 214,
+            "positive": 0,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "495a525fee6589ac-153",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 153,
+                "status": "unfamiliar",
+                "score": 0.01193,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-171",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 171,
+                "status": "unfamiliar",
+                "score": 0.01201,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-165",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 165,
+                "status": "unfamiliar",
+                "score": 0.01356,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-159",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 159,
+                "status": "unfamiliar",
+                "score": 0.01637,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 214,
+            "positive": 0,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "495a525fee6589ac-153",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 153,
+                "status": "unfamiliar",
+                "score": 0.01193,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "68465d131785a008-42",
+                "file": "WGH_0359_006_20201212_091500.flac",
+                "start_s": 42,
+                "status": "unfamiliar",
+                "score": 0.05423,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 214,
+            "positive": 0,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0,
+            "probability_fraction": "0",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": null,
+            "first_hit_probabilities": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "background_reviews": 0
+          }
+        }
+      },
+      {
+        "code": "kerlau2",
+        "target": "Palani Laughingthrush",
+        "support": 9,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-204",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 204,
+                "status": "unfamiliar",
+                "score": 0.04571,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 9,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 4,
+            "selected": [
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              },
+              {
+                "id": "7a03695543a56d61-3",
+                "file": "1-26222-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01421,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-3",
+                "file": "1-50060-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01447,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 9,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-0",
+                "file": "1-29561-A-10.wav",
+                "start_s": 0,
+                "status": "ambiguous",
+                "score": 0.02122,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-228",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 228,
+                "status": "unfamiliar",
+                "score": 0.02216,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0.09383161817613757,
+            "probability_fraction": "1394407/14860737",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": 2.9704463617867667,
+            "first_hit_probabilities": {
+              "1": 0.01932367149758454,
+              "2": 0.019042258805872146,
+              "3": 0.018763591603834992,
+              "4": 0.01848765643319036,
+              "5": 0.018214439835655526
+            },
+            "background_reviews": 0
+          }
+        }
+      },
+      {
+        "code": "plaflo1",
+        "target": "Nilgiri Flowerpecker",
+        "support": 8,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 211,
+            "positive": 6,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-204",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 204,
+                "status": "unfamiliar",
+                "score": 0.04571,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 8,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 4,
+            "selected": [
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              },
+              {
+                "id": "7a03695543a56d61-3",
+                "file": "1-26222-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01421,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-3",
+                "file": "1-50060-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01447,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 8,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-0",
+                "file": "1-29561-A-10.wav",
+                "start_s": 0,
+                "status": "ambiguous",
+                "score": 0.02122,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 211,
+            "positive": 6,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-228",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 228,
+                "status": "unfamiliar",
+                "score": 0.02216,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 211,
+            "positive": 6,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "68465d131785a008-228",
+                "file": "WGH_0359_006_20201212_091500.flac",
+                "start_s": 228,
+                "status": "unfamiliar",
+                "score": 0.0779,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 211,
+            "positive": 6,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0.13553826000549135,
+            "probability_fraction": "21445841/158227212",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": 2.951469118351266,
+            "first_hit_probabilities": {
+              "1": 0.02843601895734597,
+              "2": 0.027758970886932972,
+              "3": 0.02709488067432692,
+              "4": 0.026443561427347908,
+              "5": 0.02580482805953757
+            },
+            "background_reviews": 0
+          }
+        }
+      },
+      {
+        "code": "plhpar1",
+        "target": "Plum-headed Parakeet",
+        "support": 8,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-204",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 204,
+                "status": "unfamiliar",
+                "score": 0.04571,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 8,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 4,
+            "selected": [
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              },
+              {
+                "id": "7a03695543a56d61-3",
+                "file": "1-26222-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01421,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-3",
+                "file": "1-50060-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01447,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 8,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-0",
+                "file": "1-29561-A-10.wav",
+                "start_s": 0,
+                "status": "ambiguous",
+                "score": 0.02122,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-228",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 228,
+                "status": "unfamiliar",
+                "score": 0.02216,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0.09383161817613757,
+            "probability_fraction": "1394407/14860737",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": 2.9704463617867667,
+            "first_hit_probabilities": {
+              "1": 0.01932367149758454,
+              "2": 0.019042258805872146,
+              "3": 0.018763591603834992,
+              "4": 0.01848765643319036,
+              "5": 0.018214439835655526
+            },
+            "background_reviews": 0
+          }
+        }
+      },
+      {
+        "code": "rewbul",
+        "target": "Red-whiskered Bulbul",
+        "support": 7,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 207,
+            "positive": 1,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-204",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 204,
+                "status": "unfamiliar",
+                "score": 0.04571,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 7,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 4,
+            "selected": [
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              },
+              {
+                "id": "7a03695543a56d61-3",
+                "file": "1-26222-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01421,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-3",
+                "file": "1-50060-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01447,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 7,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-0",
+                "file": "1-29561-A-10.wav",
+                "start_s": 0,
+                "status": "ambiguous",
+                "score": 0.02122,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 207,
+            "positive": 1,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-228",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 228,
+                "status": "unfamiliar",
+                "score": 0.02216,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 207,
+            "positive": 1,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 207,
+            "positive": 1,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0.024154589371980676,
+            "probability_fraction": "5/207",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": 3,
+            "first_hit_probabilities": {
+              "1": 0.004830917874396135,
+              "2": 0.004830917874396135,
+              "3": 0.004830917874396135,
+              "4": 0.004830917874396135,
+              "5": 0.004830917874396135
+            },
+            "background_reviews": 0
+          }
+        }
+      },
+      {
+        "code": "crbsun2",
+        "target": "Crimson-backed Sunbird",
+        "support": 7,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-204",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 204,
+                "status": "unfamiliar",
+                "score": 0.04571,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 7,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 4,
+            "selected": [
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              },
+              {
+                "id": "7a03695543a56d61-3",
+                "file": "1-26222-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01421,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-3",
+                "file": "1-50060-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01447,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 7,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-0",
+                "file": "1-29561-A-10.wav",
+                "start_s": 0,
+                "status": "ambiguous",
+                "score": 0.02122,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 1,
+            "first_hit_rank": 5,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-228",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 228,
+                "status": "unfamiliar",
+                "score": 0.02216,
+                "hit": true
+              }
+            ],
+            "successful_review_reused_files": [
+              "WGH_0314_003_20201212_163500.flac"
+            ],
+            "successful_review_reused_windows": [
+              "495a525fee6589ac-228"
+            ]
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0.09383161817613757,
+            "probability_fraction": "1394407/14860737",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": 2.9704463617867667,
+            "first_hit_probabilities": {
+              "1": 0.01932367149758454,
+              "2": 0.019042258805872146,
+              "3": 0.018763591603834992,
+              "4": 0.01848765643319036,
+              "5": 0.018214439835655526
+            },
+            "background_reviews": 0
+          }
+        }
+      },
+      {
+        "code": "yebbul3",
+        "target": "Yellow-browed Bulbul",
+        "support": 6,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-204",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 204,
+                "status": "unfamiliar",
+                "score": 0.04571,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 6,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 4,
+            "selected": [
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              },
+              {
+                "id": "7a03695543a56d61-3",
+                "file": "1-26222-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01421,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-3",
+                "file": "1-50060-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01447,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 6,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-0",
+                "file": "1-29561-A-10.wav",
+                "start_s": 0,
+                "status": "ambiguous",
+                "score": 0.02122,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 1,
+            "first_hit_rank": 5,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-228",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 228,
+                "status": "unfamiliar",
+                "score": 0.02216,
+                "hit": true
+              }
+            ],
+            "successful_review_reused_files": [
+              "WGH_0314_003_20201212_163500.flac"
+            ],
+            "successful_review_reused_windows": [
+              "495a525fee6589ac-228"
+            ]
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 207,
+            "positive": 4,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0.09383161817613757,
+            "probability_fraction": "1394407/14860737",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": 2.9704463617867667,
+            "first_hit_probabilities": {
+              "1": 0.01932367149758454,
+              "2": 0.019042258805872146,
+              "3": 0.018763591603834992,
+              "4": 0.01848765643319036,
+              "5": 0.018214439835655526
+            },
+            "background_reviews": 0
+          }
+        }
+      },
+      {
+        "code": "lblwar1",
+        "target": "Large-billed Leaf Warbler",
+        "support": 6,
+        "saved_order_matches": {
+          "shola": true,
+          "lowest_raw": true
+        },
+        "methods": {
+          "shola": {
+            "eligible": 208,
+            "positive": 2,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "0d12220270acea98-9",
+                "file": "WGH_0001_001_20181128_065000.flac",
+                "start_s": 9,
+                "status": "unfamiliar",
+                "score": 0.08533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-204",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 204,
+                "status": "unfamiliar",
+                "score": 0.04571,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_raw": {
+            "eligible": 530,
+            "positive": 6,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 4,
+            "selected": [
+              {
+                "id": "d732acd2e0c7c404-3",
+                "file": "1-17367-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01082,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-0",
+                "file": "1-50060-A-10.wav",
+                "start_s": 0,
+                "status": "background",
+                "score": 0.01351,
+                "hit": false
+              },
+              {
+                "id": "7a03695543a56d61-3",
+                "file": "1-26222-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01421,
+                "hit": false
+              },
+              {
+                "id": "cc8119be878eafdc-3",
+                "file": "1-50060-A-10.wav",
+                "start_s": 3,
+                "status": "background",
+                "score": 0.01447,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_non_background": {
+            "eligible": 522,
+            "positive": 6,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "4dc600962b537096-3",
+                "file": "1-29561-A-10.wav",
+                "start_s": 3,
+                "status": "ambiguous",
+                "score": 0.01182,
+                "hit": false
+              },
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "4dc600962b537096-0",
+                "file": "1-29561-A-10.wav",
+                "start_s": 0,
+                "status": "ambiguous",
+                "score": 0.02122,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "lowest_same_pool": {
+            "eligible": 208,
+            "positive": 2,
+            "hit_at_5": 1,
+            "first_hit_rank": 5,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-96",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 96,
+                "status": "unfamiliar",
+                "score": 0.02137,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-228",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 228,
+                "status": "unfamiliar",
+                "score": 0.02216,
+                "hit": true
+              }
+            ],
+            "successful_review_reused_files": [
+              "WGH_0314_003_20201212_163500.flac"
+            ],
+            "successful_review_reused_windows": [
+              "495a525fee6589ac-228"
+            ]
+          },
+          "lowest_recording_diverse_same_pool": {
+            "eligible": 208,
+            "positive": 2,
+            "hit_at_5": 0,
+            "first_hit_rank": null,
+            "background_reviews": 0,
+            "selected": [
+              {
+                "id": "f6bdd1ff45f5125b-297",
+                "file": "WGH_0265_001_20181204_061000.flac",
+                "start_s": 297,
+                "status": "unfamiliar",
+                "score": 0.01533,
+                "hit": false
+              },
+              {
+                "id": "495a525fee6589ac-75",
+                "file": "WGH_0314_003_20201212_163500.flac",
+                "start_s": 75,
+                "status": "unfamiliar",
+                "score": 0.01715,
+                "hit": false
+              },
+              {
+                "id": "39176e3280af1318-141",
+                "file": "WGH_0336_005_20200307_184000.flac",
+                "start_s": 141,
+                "status": "unfamiliar",
+                "score": 0.02204,
+                "hit": false
+              },
+              {
+                "id": "abbebc4dd2c0ba55-138",
+                "file": "WGH_0287_002_20200311_070000.flac",
+                "start_s": 138,
+                "status": "unfamiliar",
+                "score": 0.03905,
+                "hit": false
+              },
+              {
+                "id": "68465d131785a008-102",
+                "file": "WGH_0359_006_20201212_091500.flac",
+                "start_s": 102,
+                "status": "unfamiliar",
+                "score": 0.05148,
+                "hit": false
+              }
+            ],
+            "successful_review_reused_files": [],
+            "successful_review_reused_windows": []
+          },
+          "random_same_pool": {
+            "eligible": 208,
+            "positive": 2,
+            "hit_at_5": null,
+            "expected_hit_at_5": 0.04761241174284653,
+            "probability_fraction": "1025/21528",
+            "first_hit_rank": null,
+            "conditional_expected_first_hit_rank": 2.9902439024390244,
+            "first_hit_probabilities": {
+              "1": 0.009615384615384616,
+              "2": 0.00956893348197696,
+              "3": 0.009522482348569306,
+              "4": 0.00947603121516165,
+              "5": 0.009429580081753994
+            },
+            "background_reviews": 0
+          }
+        }
+      }
+    ],
+    "totals": {
+      "shola": {
+        "hits": 2,
+        "expected_hits": null,
+        "background_reviews": 0,
+        "successful_cross_trial_reuse": {
+          "files": {
+            "WGH_0001_001_20181128_065000.flac": [
+              "gyhcaf1",
+              "mawthr1"
+            ]
+          },
+          "windows": {}
+        }
+      },
+      "lowest_raw": {
+        "hits": 0,
+        "expected_hits": null,
+        "background_reviews": 37,
+        "successful_cross_trial_reuse": {
+          "files": {},
+          "windows": {}
+        },
+        "rain_reviews": 47
+      },
+      "lowest_non_background": {
+        "hits": 2,
+        "expected_hits": null,
+        "background_reviews": 0,
+        "successful_cross_trial_reuse": {
+          "files": {},
+          "windows": {}
+        }
+      },
+      "lowest_same_pool": {
+        "hits": 5,
+        "expected_hits": null,
+        "background_reviews": 0,
+        "successful_cross_trial_reuse": {
+          "files": {
+            "WGH_0314_003_20201212_163500.flac": [
+              "crbsun2",
+              "lblwar1",
+              "mawthr1",
+              "yebbul3"
+            ]
+          },
+          "windows": {
+            "495a525fee6589ac-228": [
+              "crbsun2",
+              "lblwar1",
+              "yebbul3"
+            ]
+          }
+        }
+      },
+      "lowest_recording_diverse_same_pool": {
+        "hits": 2,
+        "expected_hits": null,
+        "background_reviews": 0,
+        "successful_cross_trial_reuse": {
+          "files": {
+            "WGH_0001_001_20181128_065000.flac": [
+              "gyhcaf1",
+              "mawthr1"
+            ]
+          },
+          "windows": {}
+        }
+      },
+      "random_same_pool": {
+        "hits": null,
+        "expected_hits": 2.023250401493407,
+        "background_reviews": 0,
+        "successful_cross_trial_reuse": null
+      }
+    },
+    "full_output_mask_checks": {
+      "rewbul": {
+        "changed_max": 0,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      },
+      "crbsun2": {
+        "changed_max": 2,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      },
+      "mawthr1": {
+        "changed_max": 16,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      },
+      "gyhcaf1": {
+        "changed_max": 34,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      },
+      "plaflo1": {
+        "changed_max": 16,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      },
+      "grewar3": {
+        "changed_max": 10,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      },
+      "plhpar1": {
+        "changed_max": 0,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      },
+      "yebbul3": {
+        "changed_max": 0,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      },
+      "kerlau2": {
+        "changed_max": 0,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      },
+      "lblwar1": {
+        "changed_max": 3,
+        "missing_stored_maxima": 0,
+        "raw_vs_stored_at_5dp": 0,
+        "comparisons": 530
+      }
+    },
+    "regenerated_audio_score_comparison": {
+      "noise_4dp_differences": 0,
+      "score_5dp_differences": 0,
+      "top5_code_order_differences": 0
+    },
+    "verified_window_mask_comparisons": 5300,
+    "cached_mask_maximum_disagreements": 0,
+    "maximum_changed_by_mask": 81,
+    "all_mask_targets_appear_once_in_model_map": true
+  },
+  "clusters": {
+    "unfamiliar": 446,
+    "unfamiliar_audio": 446,
+    "unfamiliar_images": 0,
+    "repeating_groups": 13,
+    "singleton_observations": 309,
+    "flagged_unfamiliar": 239,
+    "flagged_repeating": 28,
+    "flagged_singletons": 211,
+    "groups": [
+      {
+        "id": "A01",
+        "n": 4,
+        "kind": "audio",
+        "files": {
+          "WGH_0184_001_20181202_132000.flac": 1,
+          "WGH_0185_001_20181202_133000.flac": 3
+        },
+        "cohesion": 0.7894,
+        "days": 0,
+        "flagged": 4,
+        "member_ids": [
+          "0dc3953d24fd87f9-255",
+          "3c3311b0f8b831e8-183",
+          "3c3311b0f8b831e8-255",
+          "3c3311b0f8b831e8-267"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.7222123146057129,
+        "pair_cosine_mean": 0.7894365787506104,
+        "direct_neighbor_pairs": 3,
+        "total_pairs": 6
+      },
+      {
+        "id": "A02",
+        "n": 4,
+        "kind": "audio",
+        "files": {
+          "WGH_0185_001_20181202_133000.flac": 3,
+          "WGH_0186_001_20181202_135000.flac": 1
+        },
+        "cohesion": 0.7955,
+        "days": 0,
+        "flagged": 4,
+        "member_ids": [
+          "3c3311b0f8b831e8-33",
+          "3c3311b0f8b831e8-48",
+          "3c3311b0f8b831e8-105",
+          "105afef1beba9c8b-126"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.7225066423416138,
+        "pair_cosine_mean": 0.795518159866333,
+        "direct_neighbor_pairs": 3,
+        "total_pairs": 6
+      },
+      {
+        "id": "A03",
+        "n": 2,
+        "kind": "audio",
+        "files": {
+          "WGH_0185_001_20181202_133000.flac": 2
+        },
+        "cohesion": 0.8119,
+        "days": 0,
+        "flagged": 2,
+        "member_ids": [
+          "3c3311b0f8b831e8-54",
+          "3c3311b0f8b831e8-228"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.8119219541549683,
+        "pair_cosine_mean": 0.8119219541549683,
+        "direct_neighbor_pairs": 1,
+        "total_pairs": 1
+      },
+      {
+        "id": "A04",
+        "n": 3,
+        "kind": "audio",
+        "files": {
+          "WGH_0185_001_20181202_133000.flac": 3
+        },
+        "cohesion": 0.7902,
+        "days": 0,
+        "flagged": 3,
+        "member_ids": [
+          "3c3311b0f8b831e8-57",
+          "3c3311b0f8b831e8-99",
+          "3c3311b0f8b831e8-240"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.7186979055404663,
+        "pair_cosine_mean": 0.7902069091796875,
+        "direct_neighbor_pairs": 2,
+        "total_pairs": 3
+      },
+      {
+        "id": "A05",
+        "n": 5,
+        "kind": "audio",
+        "files": {
+          "WGH_0185_001_20181202_133000.flac": 3,
+          "WGH_0186_001_20181202_135000.flac": 2
+        },
+        "cohesion": 0.7508,
+        "days": 0,
+        "flagged": 5,
+        "member_ids": [
+          "3c3311b0f8b831e8-75",
+          "3c3311b0f8b831e8-90",
+          "3c3311b0f8b831e8-93",
+          "105afef1beba9c8b-54",
+          "105afef1beba9c8b-87"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.5946750640869141,
+        "pair_cosine_mean": 0.7507947087287903,
+        "direct_neighbor_pairs": 4,
+        "total_pairs": 10
+      },
+      {
+        "id": "A06",
+        "n": 3,
+        "kind": "audio",
+        "files": {
+          "WGH_0185_001_20181202_133000.flac": 2,
+          "WGH_0186_001_20181202_135000.flac": 1
+        },
+        "cohesion": 0.8208,
+        "days": 0,
+        "flagged": 3,
+        "member_ids": [
+          "3c3311b0f8b831e8-162",
+          "3c3311b0f8b831e8-231",
+          "105afef1beba9c8b-129"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.8079496622085571,
+        "pair_cosine_mean": 0.8207907676696777,
+        "direct_neighbor_pairs": 2,
+        "total_pairs": 3
+      },
+      {
+        "id": "A07",
+        "n": 7,
+        "kind": "audio",
+        "files": {
+          "WGH_0186_001_20181202_135000.flac": 1,
+          "WGH_0265_001_20181204_061000.flac": 6
+        },
+        "cohesion": 0.7737,
+        "days": 1,
+        "flagged": 1,
+        "member_ids": [
+          "105afef1beba9c8b-75",
+          "f6bdd1ff45f5125b-183",
+          "f6bdd1ff45f5125b-186",
+          "f6bdd1ff45f5125b-189",
+          "f6bdd1ff45f5125b-192",
+          "f6bdd1ff45f5125b-204",
+          "f6bdd1ff45f5125b-261"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.6733460426330566,
+        "pair_cosine_mean": 0.7737085223197937,
+        "direct_neighbor_pairs": 7,
+        "total_pairs": 21
+      },
+      {
+        "id": "A08",
+        "n": 2,
+        "kind": "audio",
+        "files": {
+          "WGH_0186_001_20181202_135000.flac": 2
+        },
+        "cohesion": 0.8122,
+        "days": 0,
+        "flagged": 2,
+        "member_ids": [
+          "105afef1beba9c8b-102",
+          "105afef1beba9c8b-123"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.8121939897537231,
+        "pair_cosine_mean": 0.8121939897537231,
+        "direct_neighbor_pairs": 1,
+        "total_pairs": 1
+      },
+      {
+        "id": "A09",
+        "n": 4,
+        "kind": "audio",
+        "files": {
+          "WGH_0186_001_20181202_135000.flac": 4
+        },
+        "cohesion": 0.8114,
+        "days": 0,
+        "flagged": 4,
+        "member_ids": [
+          "105afef1beba9c8b-261",
+          "105afef1beba9c8b-270",
+          "105afef1beba9c8b-276",
+          "105afef1beba9c8b-282"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.7593384981155396,
+        "pair_cosine_mean": 0.8114123940467834,
+        "direct_neighbor_pairs": 5,
+        "total_pairs": 6
+      },
+      {
+        "id": "A10",
+        "n": 2,
+        "kind": "audio",
+        "files": {
+          "WGH_0265_001_20181204_061000.flac": 2
+        },
+        "cohesion": 0.8656,
+        "days": 1,
+        "flagged": 0,
+        "member_ids": [
+          "f6bdd1ff45f5125b-51",
+          "f6bdd1ff45f5125b-60"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.8656318187713623,
+        "pair_cosine_mean": 0.8656318187713623,
+        "direct_neighbor_pairs": 1,
+        "total_pairs": 1
+      },
+      {
+        "id": "A12",
+        "n": 95,
+        "kind": "audio",
+        "files": {
+          "WGH_0314_003_20201212_163500.flac": 43,
+          "WGH_0336_005_20200307_184000.flac": 52
+        },
+        "cohesion": 0.6865,
+        "days": 2,
+        "flagged": 0,
+        "member_ids": [
+          "495a525fee6589ac-0",
+          "495a525fee6589ac-3",
+          "495a525fee6589ac-12",
+          "495a525fee6589ac-15",
+          "495a525fee6589ac-24",
+          "495a525fee6589ac-27",
+          "495a525fee6589ac-30",
+          "495a525fee6589ac-33",
+          "495a525fee6589ac-36",
+          "495a525fee6589ac-39",
+          "495a525fee6589ac-42",
+          "495a525fee6589ac-45",
+          "495a525fee6589ac-48",
+          "495a525fee6589ac-51",
+          "495a525fee6589ac-54",
+          "495a525fee6589ac-57",
+          "495a525fee6589ac-60",
+          "495a525fee6589ac-63",
+          "495a525fee6589ac-66",
+          "495a525fee6589ac-69",
+          "495a525fee6589ac-72",
+          "495a525fee6589ac-75",
+          "495a525fee6589ac-78",
+          "495a525fee6589ac-81",
+          "495a525fee6589ac-84",
+          "495a525fee6589ac-87",
+          "495a525fee6589ac-90",
+          "495a525fee6589ac-93",
+          "495a525fee6589ac-96",
+          "495a525fee6589ac-99",
+          "495a525fee6589ac-108",
+          "495a525fee6589ac-111",
+          "495a525fee6589ac-126",
+          "495a525fee6589ac-135",
+          "495a525fee6589ac-144",
+          "495a525fee6589ac-150",
+          "495a525fee6589ac-177",
+          "495a525fee6589ac-183",
+          "495a525fee6589ac-186",
+          "495a525fee6589ac-189",
+          "495a525fee6589ac-195",
+          "495a525fee6589ac-201",
+          "495a525fee6589ac-216",
+          "39176e3280af1318-0",
+          "39176e3280af1318-3",
+          "39176e3280af1318-6",
+          "39176e3280af1318-9",
+          "39176e3280af1318-12",
+          "39176e3280af1318-27",
+          "39176e3280af1318-30",
+          "39176e3280af1318-36",
+          "39176e3280af1318-39",
+          "39176e3280af1318-42",
+          "39176e3280af1318-45",
+          "39176e3280af1318-51",
+          "39176e3280af1318-54",
+          "39176e3280af1318-63",
+          "39176e3280af1318-66",
+          "39176e3280af1318-69",
+          "39176e3280af1318-72",
+          "39176e3280af1318-75",
+          "39176e3280af1318-81",
+          "39176e3280af1318-87",
+          "39176e3280af1318-90",
+          "39176e3280af1318-93",
+          "39176e3280af1318-96",
+          "39176e3280af1318-99",
+          "39176e3280af1318-102",
+          "39176e3280af1318-105",
+          "39176e3280af1318-108",
+          "39176e3280af1318-111",
+          "39176e3280af1318-114",
+          "39176e3280af1318-117",
+          "39176e3280af1318-126",
+          "39176e3280af1318-129",
+          "39176e3280af1318-138",
+          "39176e3280af1318-141",
+          "39176e3280af1318-153",
+          "39176e3280af1318-162",
+          "39176e3280af1318-168",
+          "39176e3280af1318-174",
+          "39176e3280af1318-177",
+          "39176e3280af1318-180",
+          "39176e3280af1318-189",
+          "39176e3280af1318-201",
+          "39176e3280af1318-204",
+          "39176e3280af1318-207",
+          "39176e3280af1318-213",
+          "39176e3280af1318-219",
+          "39176e3280af1318-222",
+          "39176e3280af1318-225",
+          "39176e3280af1318-228",
+          "39176e3280af1318-231",
+          "39176e3280af1318-234",
+          "39176e3280af1318-237"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.3635876178741455,
+        "pair_cosine_mean": 0.6865276098251343,
+        "direct_neighbor_pairs": 670,
+        "total_pairs": 4465,
+        "annotation_overlap": {
+          "mawthr1": 52,
+          "plaflo1": 4,
+          "plhpar1": 1
+        },
+        "truth_per_file": {
+          "WGH_0314_003_20201212_163500.flac": {
+            "mawthr1": 25,
+            "plaflo1": 4,
+            "plhpar1": 1
+          },
+          "WGH_0336_005_20200307_184000.flac": {
+            "mawthr1": 27
+          }
+        },
+        "sites": 2,
+        "site_days": 2
+      },
+      {
+        "id": "A13",
+        "n": 4,
+        "kind": "audio",
+        "files": {
+          "WGH_0314_003_20201212_163500.flac": 4
+        },
+        "cohesion": 0.8146,
+        "days": 1,
+        "flagged": 0,
+        "member_ids": [
+          "495a525fee6589ac-114",
+          "495a525fee6589ac-192",
+          "495a525fee6589ac-198",
+          "495a525fee6589ac-204"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.7462416887283325,
+        "pair_cosine_mean": 0.8146436810493469,
+        "direct_neighbor_pairs": 4,
+        "total_pairs": 6
+      },
+      {
+        "id": "A15",
+        "n": 2,
+        "kind": "audio",
+        "files": {
+          "WGH_0336_005_20200307_184000.flac": 2
+        },
+        "cohesion": 0.8706,
+        "days": 1,
+        "flagged": 0,
+        "member_ids": [
+          "39176e3280af1318-33",
+          "39176e3280af1318-123"
+        ],
+        "connected_components_recomputed": 1,
+        "pair_cosine_min": 0.8705748319625854,
+        "pair_cosine_mean": 0.8705748319625854,
+        "direct_neighbor_pairs": 1,
+        "total_pairs": 1
+      }
+    ],
+    "main_queue": [
+      {
+        "id": "39176e3280af1318-141",
+        "file": "WGH_0336_005_20200307_184000.flac",
+        "start_s": 141,
+        "status": "unfamiliar",
+        "score": 0.02204,
+        "group": "A12"
+      },
+      {
+        "id": "f6bdd1ff45f5125b-297",
+        "file": "WGH_0265_001_20181204_061000.flac",
+        "start_s": 297,
+        "status": "unfamiliar",
+        "score": 0.01533,
+        "group": "f6bdd1ff45f5125b-297"
+      },
+      {
+        "id": "abbebc4dd2c0ba55-138",
+        "file": "WGH_0287_002_20200311_070000.flac",
+        "start_s": 138,
+        "status": "unfamiliar",
+        "score": 0.03905,
+        "group": "abbebc4dd2c0ba55-138"
+      },
+      {
+        "id": "0d12220270acea98-9",
+        "file": "WGH_0001_001_20181128_065000.flac",
+        "start_s": 9,
+        "status": "unfamiliar",
+        "score": 0.08533,
+        "group": "0d12220270acea98-9"
+      },
+      {
+        "id": "495a525fee6589ac-204",
+        "file": "WGH_0314_003_20201212_163500.flac",
+        "start_s": 204,
+        "status": "unfamiliar",
+        "score": 0.04571,
+        "group": "A13"
+      }
+    ],
+    "single_recording_repeating_groups": 7,
+    "fully_flagged_repeating_groups": 8,
+    "main_queue_matches_existing_policy": true
+  },
+  "multimodal": {
+    "fieldpack_link_edges": 0,
+    "genuine_paired_observations": 0,
+    "fieldpack_habitat_observations": 0,
+    "fieldpack_checklist_observations": 0,
+    "simulated_link_edges": 4,
+    "simulated_rows": 5,
+    "simulated_source_audio_image_pairs": 1
+  },
+  "dataset_index": {
+    "archive_index_entries": 1093,
+    "annotation_recordings": 1115,
+    "index_only": [],
+    "annotation_only": [
+      "WGH_0056_001_20181129_070000.flac",
+      "WGH_0065_001_20181129_100000.flac",
+      "WGH_0098_001_20181201_060000.flac",
+      "WGH_0106_001_20181201_072000.flac",
+      "WGH_0112_001_20181201_082000.flac",
+      "WGH_0266_001_20181204_062000.flac",
+      "WGH_0403_009_20200310_175000.flac",
+      "WGH_0408_009_20200313_063500.flac",
+      "WGH_0595_019_20200510_181500.flac",
+      "WGH_0697_025_20200319_094000.flac",
+      "WGH_0702_025_20200320_072500.flac",
+      "WGH_0724_026_20201210_162500.flac",
+      "WGH_0755_028_20200317_184000.flac",
+      "WGH_0757_028_20200320_083500.flac",
+      "WGH_0782_029_20200325_082500.flac",
+      "WGH_0791_029_20200504_172500.flac",
+      "WGH_0829_031_20201204_083000.flac",
+      "WGH_0849_032_20201207_075000.flac",
+      "WGH_0946_037_20201205_082500.flac",
+      "WGH_1058_043_20201130_163500.flac",
+      "WGH_1104_045_20201130_094500.flac",
+      "WGH_1112_045_20201206_161000.flac"
+    ],
+    "index_flac_payload_bytes": 9302265002,
+    "annotation_frequency_range_hz": [
+      40,
+      13047
+    ],
+    "annotation_files_missing_from_local_index": 22,
+    "full_annotation_rows": 30324,
+    "full_mapped_species": 116,
+    "full_unmapped_rows": 22,
+    "full_zero_duration_rows": 761,
+    "fieldpack_annotation_rows": 338,
+    "full_repeated_signature_files_min_two_rows": 24,
+    "full_repeated_signature_groups_min_two_rows": 5
+  },
+  "unmeasured": {
+    "independent_species_novelty_performance": null,
+    "independent_noise_classification_accuracy": null,
+    "true_multi_animal_detection_accuracy": null,
+    "field_fusion_performance": null,
+    "cluster_species_purity": null,
+    "underlying_individual_animals": null,
+    "exact_original_uncapped_quality": null,
+    "backup_gpu_confirmed": null
+  }
+}

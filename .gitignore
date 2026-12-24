@@ -1,0 +1,14 @@
+.venv/
+.shola/
+.pytest_cache/
+__pycache__/
+work/
+models/
+FieldPack/
+*.zip
+.env*
+unified/local/
+unified/captures/
+sprint/discovery/local/
+tmp/
+*.onnx

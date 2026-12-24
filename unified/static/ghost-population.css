@@ -1,0 +1,55 @@
+.ss-ghost {
+  margin: 0;
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+.ss-ghost *, .ss-ghost *::before, .ss-ghost *::after { box-sizing: border-box; }
+.ss-ghost main { max-width: 1200px; }
+.ss-ghost [hidden] { display: none !important; }
+.ghost-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 42px) 0 20px;
+  border-bottom: 1px solid var(--ss-line);
+}
+.ghost-heading h1 { font: normal clamp(38px, 6vw, 68px)/1.04 var(--ss-display); letter-spacing: -.055em; margin: 0; }
+.ghost-heading p, #ghost-status { color: var(--ss-muted); }
+.ghost-heading p { margin: 8px 0 0; }
+#ghost-status:empty { display: none; }
+#ghost-status[data-error] { color: var(--ss-amber); }
+.ghost-controls { padding: 20px 0 14px; }
+.ghost-controls h2 { margin: 0 0 14px; font: normal clamp(24px, 3vw, 34px)/1.15 var(--ss-display); }
+.ghost-filters { display: grid; grid-template-columns: repeat(4, minmax(130px, 190px)); gap: 12px; }
+.ghost-filters label { display: grid; gap: 4px; color: var(--ss-muted); font-size: 13px; }
+.ghost-filters select, .ghost-pagination button {
+  min-height: 38px;
+  border: 1px solid var(--ss-line);
+  border-radius: 5px;
+  background: var(--ss-surface);
+  font: inherit;
+  color: var(--ss-paper);
+  padding: 6px 10px;
+}
+.ss-ghost button { cursor: pointer; }
+.ss-ghost button:disabled { opacity: .5; cursor: default; }
+.ghost-table-scroll { overflow-x: auto; border: 1px solid var(--ss-line); border-radius: 6px; }
+.ghost-table { border-collapse: collapse; width: 100%; min-width: 700px; font-variant-numeric: tabular-nums; }
+.ghost-table th, .ghost-table td { padding: 9px 12px; border-bottom: 1px solid var(--ss-line); text-align: left; }
+.ghost-table thead { background: var(--ss-surface); color: var(--ss-muted); font-size: 13px; }
+.ghost-table tbody th { font-weight: 600; white-space: nowrap; }
+.ghost-table tbody tr:last-child > * { border-bottom: 0; }
+.ghost-table tbody tr:hover { background: var(--ss-surface); }
+.ghost-table .ghost-probability { min-width: 84px; }
+.ghost-probability meter { display: block; width: 100%; height: 6px; margin-top: 1px; accent-color: var(--ss-lime); }
+.ghost-probability meter::-webkit-meter-bar { background: var(--ss-surface); border: 0; }
+.ghost-probability meter::-webkit-meter-optimum-value { background: var(--ss-lime); }
+.ghost-probability meter::-moz-meter-bar { background: var(--ss-lime); }
+.ghost-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; color: var(--ss-muted); font-size: 13px; }
+.ghost-pagination { display: flex; gap: 6px; }
+.ghost-pagination button:not(:disabled):hover { border-color: var(--ss-lime); }
+@media (max-width: 680px) {
+  .ghost-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

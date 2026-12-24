@@ -1,0 +1,3 @@
+# Full audit only. Reuse an installed SoundFile 0.13/0.14 if compatible.
+soundfile>=0.13,<0.15
+

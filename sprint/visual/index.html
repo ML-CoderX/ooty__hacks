@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b16">
+  <title>Shola Signal | Field listening lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="preview.js" defer></script>
+  <link rel="stylesheet" href="discovery.css">
+  <script src="discovery.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="./" aria-label="Shola Signal home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        Shola Signal
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Field lab views">
+        <button id="listen-tab" role="tab" aria-selected="true" aria-controls="listening">Listening challenge</button>
+        <button id="evidence-tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="evidence">Wildlife evidence</button>
+        <button id="discovery-tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="discovery">Discovery</button>
+      </nav>
+      <span class="edition">Field listening lab</span>
+    </div>
+  </header>
+  <main class="frame">
+    <section id="listening" role="tabpanel" aria-labelledby="listen-tab">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="overline">Western Ghats field recordings</p>
+          <h1>Can you hear the repeat?</h1>
+          <p>Compare three recordings at the same offset. Which would you review first?</p>
+        </div>
+      </div>
+      <div class="listening-grid">
+        <section class="workbench" aria-labelledby="recordings-title">
+          <div class="workbench-head">
+            <h2 id="recordings-title">Aligned recordings</h2>
+            <span id="plot-guide">Click a spectrogram to seek</span>
+          </div>
+          <div id="clips" class="clips"></div>
+          <div id="timeline" class="timeline" aria-hidden="true"></div>
+          <div class="transport">
+            <button class="play" id="play" type="button" aria-label="Play recording" disabled><span aria-hidden="true">▶</span></button>
+            <span class="current-clip" id="current-clip">Clip A</span>
+            <label class="visually-hidden" for="seek">Seek aligned recordings</label>
+            <input id="seek" type="range" min="0" max="10" step="0.01" value="0" disabled>
+            <output id="position" for="seek">0.0 s</output>
+          </div>
+          <p id="audio-status" class="inline-status" role="status"></p>
+        </section>
+        <aside class="challenge" aria-labelledby="challenge-title">
+          <div class="challenge-top">
+            <span class="listening-symbol" aria-hidden="true">◉</span>
+            <h2 id="challenge-title">The blind test</h2>
+          </div>
+          <div id="prompt">
+            <p class="challenge-callout">Follow the call,<br>then check the signal.</p>
+            <p class="body-copy">Switch clips without losing your place. When you’ve made your pick, compare the power in the marked bands with the surrounding audio.</p>
+          </div>
+          <div id="answer" aria-live="polite" hidden></div>
+          <div class="challenge-actions">
+            <button id="reveal" class="primary" type="button" aria-expanded="false" aria-controls="answer" disabled>Reveal evidence <span aria-hidden="true">↗</span></button>
+            <button id="reset" class="quiet" type="button" disabled>Reset</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section id="evidence" role="tabpanel" aria-labelledby="evidence-tab" hidden>
+      <div class="evidence-heading">
+        <div>
+          <p class="overline">Field records &amp; cross-checks</p>
+          <h1>Wildlife evidence</h1>
+        </div>
+        <p>A shared label is one clue. Place, time, and taxonomy determine whether observations can support the same event.</p>
+      </div>
+      <div id="evidence-state" class="inline-status" role="status"></div>
+      <section id="case" class="case-panel" aria-label="Recorded evidence comparison" hidden>
+        <div id="case-audio" class="evidence-item"></div>
+        <div id="case-image" class="evidence-item"></div>
+        <div class="case-summary">
+          <p class="overline">Recorded case</p>
+          <h2 id="case-status"></h2>
+          <ul id="case-reasons"></ul>
+        </div>
+      </section>
+      <div class="evidence-lower">
+        <section class="drill" aria-labelledby="drill-title">
+          <div class="drill-head">
+            <div>
+              <p class="overline">Simulation</p>
+              <h2 id="drill-title">Change the camera record</h2>
+            </div>
+            <div class="switches">
+              <label class="switch"><input id="clock-shift" type="checkbox" disabled> Shift clock +120 s</label>
+              <label class="switch"><input id="hide-camera" type="checkbox" disabled> Remove camera</label>
+            </div>
+          </div>
+          <div class="drill-result" aria-live="polite" aria-atomic="true">
+            <h3 id="drill-status">Load the simulated records</h3>
+            <p id="drill-detail"></p>
+            <ul id="drill-reasons"></ul>
+          </div>
+        </section>
+        <section class="coverage" aria-labelledby="coverage-title">
+          <h2 id="coverage-title">Taxonomic coverage</h2>
+          <p>Top audio suggestions by taxon</p>
+          <ul id="coverage-list"></ul>
+        </section>
+      </div>
+    </section>
+    <section id="discovery" role="tabpanel" aria-labelledby="discovery-tab" hidden>
+      <div class="discovery-heading">
+        <div><p class="overline">Field intelligence / expert review</p><h1>Discovery desk</h1>
+        <p>Explore recurring unfamiliar signals and teach the review system with evidence.</p></div>
+        <div class="discovery-tools">
+          <label class="quiet import-label" for="evidence-files">+ Add evidence</label>
+          <input id="evidence-files" class="visually-hidden" type="file" multiple accept="audio/*,image/*,.csv">
+          <a class="quiet report-link" href="/api/discovery/report" download>Download report ↓</a>
+        </div>
+      </div>
+      <p id="discovery-status" role="status" class="inline-status"></p>
+      <div id="discovery-content" hidden>
+        <div id="discovery-summary" class="discovery-summary"></div>
+        <div class="discovery-grid">
+          <section class="discovery-panel registry" aria-labelledby="registry-title">
+            <p class="overline">01 / Prioritize</p><h2 id="registry-title">Signal registry</h2>
+            <div class="filter-buttons" aria-label="Filter signals">
+              <button data-filter="candidate" aria-pressed="true">Candidates</button>
+              <button data-filter="all" aria-pressed="false">All</button>
+              <button data-filter="repeat" aria-pressed="false">Recurring</button>
+              <button data-filter="single" aria-pressed="false">Single source</button>
+              <button data-filter="reference" aria-pressed="false">References</button>
+            </div>
+            <div id="signal-map" aria-label="Signal map"></div>
+            <p class="map-caption">Novelty ↑ · Reliability → · Size = files</p>
+            <div id="cluster-list" class="cluster-list"></div>
+          </section>
+          <section class="discovery-panel inspector" aria-labelledby="inspect-title">
+            <p class="overline">02 / Inspect</p><h2 id="inspect-title">Evidence viewer</h2>
+            <div id="case-detail"></div>
+          </section>
+          <div class="discovery-review-column">
+            <section class="discovery-panel">
+            <p class="overline">03 / Review</p><h2>Expert review</h2>
+            <div class="review-box">
+              <p>Decisions update the local reference set. You can undo a decision.</p>
+              <div class="review-actions">
+                <button data-decision="reference" class="primary">Add reference</button>
+                <button data-decision="known" class="quiet">Mark known</button>
+                <button data-decision="background" class="quiet">Mark noise</button>
+                <button id="undo-review" class="quiet">Undo last review</button>
+              </div>
+              <p id="review-status" role="status" aria-live="polite"></p>
+            </div>
+            </section>
+            <section class="discovery-panel impact"><p class="overline">04 / Learn</p><h2>Review impact</h2>
+              <div id="impact-table"></div>
+              <p id="impact-note"></p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <audio id="audio" preload="metadata"></audio>
+</body>
+</html>
+

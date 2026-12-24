@@ -1,0 +1,932 @@
+{
+ "source": "https://github.com/karolpiczak/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/",
+ "metadata": "https://github.com/karolpiczak/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/meta/esc50.csv",
+ "license": "https://github.com/karolpiczak/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE",
+ "citation": "Karol J. Piczak, ESC-50, doi:10.1145/2733373.2806390, CC BY-NC 3.0. Original Freesound credits below.",
+ "split": "All fold 1 development clips in insects and crickets per training/datasets/splitting.py. Git blobs verified with training/datasets/esc_audio_tree.json. No validation or test.",
+ "method": "unified.opinions.leaders audio at starts 0 and 3 s, then unified.second.audio.inspect_audio on returned samples. Either window counts once per weakly labelled clip. y_top1 = YAMNet first raw label in target. y_list = target in five displayed animals >=0.10. b_group1 = Insects leading BirdNET+ taxon group. b_ge_010 = BirdNET+ strongest Insects score >=0.10. Scores uncalibrated. Different label spaces and rankings. Exploratory positive clips only, no species or accuracy claim.",
+ "target": [
+  "Insect",
+  "Cricket",
+  "Mosquito",
+  "Fly, housefly",
+  "Bee, wasp, etc."
+ ],
+ "model_sha256": {
+  "bird.onnx": "feadeccc84feb021aeb9c51ec5288f6f5bd7065fe3773e2d48a69ea8a26b412a",
+  "yamnet.onnx": "1510041dce24a2e9e84ec546807ac408ae496da6d1ed41bc3ccba649623f8e19"
+ },
+ "summary": {
+  "all": {
+   "clips": 16,
+   "sources": 15,
+   "y_top1": 10,
+   "y_list": 14,
+   "b_group1": 9,
+   "b_ge_010": 7
+  },
+  "insects": {
+   "clips": 8,
+   "sources": 7,
+   "y_top1": 7,
+   "y_list": 8,
+   "b_group1": 4,
+   "b_ge_010": 3
+  },
+  "crickets": {
+   "clips": 8,
+   "sources": 8,
+   "y_top1": 3,
+   "y_list": 6,
+   "b_group1": 5,
+   "b_ge_010": 4
+  }
+ },
+ "clips": [
+  {
+   "file": "1-17585-A-7.wav",
+   "category": "insects",
+   "source": "17585",
+   "git_blob": "f33ff8be528ae50cbbb4d0bfd4413f27ac7f8b5d",
+   "credit": "- [1-17585-A.ogg]: clip derived from 20060328.fat.fly.flac (http://www.freesound.org/people/dobroide/sounds/17585/) by dobroide [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9999611973762512
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9999611973762512
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "European Goldfinch",
+      "score": 0.9551348686218262
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "European Field Cricket",
+      "score": 0.0009083747863769531
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Bird",
+      "score": 0.8472284078598022
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.818926990032196
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "European Goldfinch",
+      "score": 0.8249729871749878
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Roesel's Bush-cricket",
+      "score": 0.00023740530014038086
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": false,
+    "b_ge_010": false
+   }
+  },
+  {
+   "file": "1-19501-A-7.wav",
+   "category": "insects",
+   "source": "19501",
+   "git_blob": "370012db6eec1610509a4982598559da79e5f9c5",
+   "credit": "- [1-19501-A.ogg]: clip derived from 20060524.fly.flac (http://www.freesound.org/people/dobroide/sounds/19501/) by dobroide [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Silence",
+      "score": 1.0
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9872004985809326
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "European Greenfinch",
+      "score": 0.6191114187240601
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Dark Bush-cricket",
+      "score": 0.0012041926383972168
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Silence",
+      "score": 1.0
+     },
+     "y_insect": null,
+     "b_top": {
+      "group": "Birds",
+      "name": "Northern Cardinal",
+      "score": 0.02330303192138672
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Dark Bush-cricket",
+      "score": 0.0097426176071167
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": false,
+    "y_list": true,
+    "b_group1": false,
+    "b_ge_010": false
+   }
+  },
+  {
+   "file": "1-46938-A-7.wav",
+   "category": "insects",
+   "source": "46938",
+   "git_blob": "fb8795a579077d1b994062cd58c96d96e50daf26",
+   "credit": "- [1-46938-A.ogg]: clip derived from flys-I.wav (http://www.freesound.org/people/galeku/sounds/46938/) by galeku [CC0]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9999977350234985
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9999977350234985
+     },
+     "b_top": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.4198755621910095
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.4198755621910095
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9999856948852539
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9999856948852539
+     },
+     "b_top": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.04710876941680908
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.04710876941680908
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": true,
+    "b_ge_010": true
+   }
+  },
+  {
+   "file": "1-46938-B-7.wav",
+   "category": "insects",
+   "source": "46938",
+   "git_blob": "4679b41f0a8366b062c2dd259fb82197ad8b84dc",
+   "credit": "- [1-46938-B.ogg]: clip derived from flys-I.wav (http://www.freesound.org/people/galeku/sounds/46938/) by galeku [CC0]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9999686479568481
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9999686479568481
+     },
+     "b_top": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.15702089667320251
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.15702089667320251
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9999879598617554
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9999879598617554
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "Purple-backed Fairywren",
+      "score": 0.01595175266265869
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.006723880767822266
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": true,
+    "b_ge_010": true
+   }
+  },
+  {
+   "file": "1-57316-A-13.wav",
+   "category": "crickets",
+   "source": "57316",
+   "git_blob": "6a2b19701eb376228bce7359595eb401bfb39999",
+   "credit": "- [1-57316-A.ogg]: clip derived from Grillons1.WAV (http://www.freesound.org/people/J%20-%20Luc/sounds/57316/) by J - Luc [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Rattle (instrument)",
+      "score": 0.8482139110565186
+     },
+     "y_insect": null,
+     "b_top": {
+      "group": "Insects",
+      "name": "Great Green Bush-cricket",
+      "score": 0.6295900940895081
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Great Green Bush-cricket",
+      "score": 0.6295900940895081
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Rattle (instrument)",
+      "score": 0.8894869089126587
+     },
+     "y_insect": null,
+     "b_top": {
+      "group": "Insects",
+      "name": "Great Green Bush-cricket",
+      "score": 0.656589925289154
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Great Green Bush-cricket",
+      "score": 0.656589925289154
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": false,
+    "y_list": false,
+    "b_group1": true,
+    "b_ge_010": true
+   }
+  },
+  {
+   "file": "1-57318-A-13.wav",
+   "category": "crickets",
+   "source": "57318",
+   "git_blob": "86d79533770727d7be9d3b198c359badafed3423",
+   "credit": "- [1-57318-A.ogg]: clip derived from Grillons3.WAV (http://www.freesound.org/people/J%20-%20Luc/sounds/57318/) by J - Luc [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Snake",
+      "score": 0.4932706356048584
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.2606111764907837
+     },
+     "b_top": {
+      "group": "Insects",
+      "name": "Great Green Bush-cricket",
+      "score": 0.31705713272094727
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Great Green Bush-cricket",
+      "score": 0.31705713272094727
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Snake",
+      "score": 0.44561487436294556
+     },
+     "y_insect": null,
+     "b_top": {
+      "group": "Insects",
+      "name": "Great Green Bush-cricket",
+      "score": 0.41483959555625916
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Great Green Bush-cricket",
+      "score": 0.41483959555625916
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": false,
+    "y_list": true,
+    "b_group1": true,
+    "b_ge_010": true
+   }
+  },
+  {
+   "file": "1-59102-A-13.wav",
+   "category": "crickets",
+   "source": "59102",
+   "git_blob": "558d4e40b3d2a3bf1d9fcac5a230b4a7a53d1dc6",
+   "credit": "- [1-59102-A.ogg]: clip derived from emmentaler crickets.wav (http://www.freesound.org/people/Zozzy/sounds/59102/) by Zozzy [CC0]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9027035236358643
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9027035236358643
+     },
+     "b_top": {
+      "group": "Insects",
+      "name": "Upland Green Bush-cricket",
+      "score": 0.4452389180660248
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Upland Green Bush-cricket",
+      "score": 0.4452389180660248
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.8748649954795837
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.8748649954795837
+     },
+     "b_top": {
+      "group": "Insects",
+      "name": "Upland Green Bush-cricket",
+      "score": 0.3940889537334442
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Upland Green Bush-cricket",
+      "score": 0.3940889537334442
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": true,
+    "b_ge_010": true
+   }
+  },
+  {
+   "file": "1-65483-A-13.wav",
+   "category": "crickets",
+   "source": "65483",
+   "git_blob": "1f9def20a24fab839afb04dfa3a0913e42f61430",
+   "credit": "- [1-65483-A.ogg]: clip derived from Crickets.wav (http://www.freesound.org/people/Pogotron/sounds/65483/) by Pogotron [CC-Sampling+]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.5632082223892212
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.5632082223892212
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "Northern Cardinal",
+      "score": 0.027344107627868652
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Phyllomimus inversus",
+      "score": 0.02015748620033264
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Outside, rural or natural",
+      "score": 0.34014105796813965
+     },
+     "y_insect": null,
+     "b_top": {
+      "group": "Insects",
+      "name": "Oblong-winged Katydid",
+      "score": 0.04803270101547241
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Oblong-winged Katydid",
+      "score": 0.04803270101547241
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": true,
+    "b_ge_010": false
+   }
+  },
+  {
+   "file": "1-73585-A-7.wav",
+   "category": "insects",
+   "source": "73585",
+   "git_blob": "6996ffda1c20b270123f9fe9e7c5988d1a91e2e6",
+   "credit": "- [1-73585-A.ogg]: clip derived from Bees in treetop.wav (http://www.freesound.org/people/J.Zazvurek/sounds/73585/) by J.Zazvurek [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9998095035552979
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9998095035552979
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "European Greenfinch",
+      "score": 0.5345157980918884
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.04815220832824707
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9939562082290649
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9939562082290649
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "European Greenfinch",
+      "score": 0.4093257784843445
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.0011192560195922852
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": false,
+    "b_ge_010": false
+   }
+  },
+  {
+   "file": "1-7456-A-13.wav",
+   "category": "crickets",
+   "source": "7456",
+   "git_blob": "fd66bf3b40710064d4459d4dc46480ef591349de",
+   "credit": "- [1-7456-A.ogg]: clip derived from crickets.wav (http://www.freesound.org/people/mystiscool/sounds/7456/) by mystiscool [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Hiss",
+      "score": 0.3465650677680969
+     },
+     "y_insect": null,
+     "b_top": {
+      "group": "Birds",
+      "name": "Great Horned Owl",
+      "score": 0.17471438646316528
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Greater Anglewing",
+      "score": 0.015102356672286987
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Outside, rural or natural",
+      "score": 0.24002015590667725
+     },
+     "y_insect": null,
+     "b_top": {
+      "group": "Birds",
+      "name": "Great Horned Owl",
+      "score": 0.3348531723022461
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Fall Field Cricket",
+      "score": 0.023981034755706787
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": false,
+    "y_list": false,
+    "b_group1": false,
+    "b_ge_010": false
+   }
+  },
+  {
+   "file": "1-75189-A-7.wav",
+   "category": "insects",
+   "source": "75189",
+   "git_blob": "9d3a7b4ad7c4d8d87a330514f96267fb74abe9f7",
+   "credit": "- [1-75189-A.ogg]: clip derived from BunchOfFlies.wav (http://www.freesound.org/people/HerbertBoland/sounds/75189/) by HerbertBoland [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Wild animals",
+      "score": 0.9999929666519165
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.999981701374054
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "Northern Raven",
+      "score": 0.00959765911102295
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.0016484856605529785
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Bee, wasp, etc.",
+      "score": 0.9690307378768921
+     },
+     "y_insect": {
+      "name": "Bee, wasp, etc.",
+      "score": 0.9690307378768921
+     },
+     "b_top": {
+      "group": "Mammals",
+      "name": "Human",
+      "score": 0.020428389310836792
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.010755330324172974
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": false,
+    "b_ge_010": false
+   }
+  },
+  {
+   "file": "1-7973-A-7.wav",
+   "category": "insects",
+   "source": "7973",
+   "git_blob": "7e89a90bc3c997c64fc8df5c74fb8d91c158cf0a",
+   "credit": "- [1-7973-A.ogg]: clip derived from fly.00.wav (http://www.freesound.org/people/dobroide/sounds/7973/) by dobroide [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9998584985733032
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9998584985733032
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "Striated Pardalote",
+      "score": 0.06490319967269897
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.05697479844093323
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Fart",
+      "score": 0.6129106283187866
+     },
+     "y_insect": null,
+     "b_top": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.016129523515701294
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.016129523515701294
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": true,
+    "b_ge_010": false
+   }
+  },
+  {
+   "file": "1-80785-A-7.wav",
+   "category": "insects",
+   "source": "80785",
+   "git_blob": "64f95fadcc3915aed43a1d8911b54383f43c28e6",
+   "credit": "- [1-80785-A.ogg]: clip derived from flyrawflyby2.wav (http://www.freesound.org/people/NoiseCollector/sounds/80785/) by NoiseCollector [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9695754051208496
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9695754051208496
+     },
+     "b_top": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.8134894371032715
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.8134894371032715
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.9997908473014832
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.9997908473014832
+     },
+     "b_top": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.047406136989593506
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Western Honey Bee",
+      "score": 0.047406136989593506
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": true,
+    "b_ge_010": true
+   }
+  },
+  {
+   "file": "1-80840-A-13.wav",
+   "category": "crickets",
+   "source": "80840",
+   "git_blob": "543ed60111a4b2886b40de3d7384f8181cfe7c6f",
+   "credit": "- [1-80840-A.ogg]: clip derived from Night Crickets & Bullfrogs.wav (http://www.freesound.org/people/sunsinger/sounds/80840/) by sunsinger [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.8039984703063965
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.8039984703063965
+     },
+     "b_top": {
+      "group": "Amphibians",
+      "name": "American Bullfrog",
+      "score": 0.7416930198669434
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Two-spotted Tree Cricket",
+      "score": 0.0020046234130859375
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Insect",
+      "score": 0.8543685078620911
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.8543685078620911
+     },
+     "b_top": {
+      "group": "Amphibians",
+      "name": "American Bullfrog",
+      "score": 0.6937307119369507
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Four-spotted Tree Cricket",
+      "score": 0.00315287709236145
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": true,
+    "y_list": true,
+    "b_group1": false,
+    "b_ge_010": false
+   }
+  },
+  {
+   "file": "1-80841-A-13.wav",
+   "category": "crickets",
+   "source": "80841",
+   "git_blob": "9a41bdf1a215e4ad62ca50501286a949f90c523e",
+   "credit": "- [1-80841-A.ogg]: clip derived from Night Crickets at Bosque Del Apache-2.wav (http://www.freesound.org/people/sunsinger/sounds/80841/) by sunsinger [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Outside, rural or natural",
+      "score": 0.3389250934123993
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.1289295256137848
+     },
+     "b_top": {
+      "group": "Insects",
+      "name": "Japanese Burrowing Cricket",
+      "score": 0.13106441497802734
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Japanese Burrowing Cricket",
+      "score": 0.13106441497802734
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Outside, rural or natural",
+      "score": 0.3629213273525238
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.12922528386116028
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "Great Horned Owl",
+      "score": 0.059847354888916016
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Cherrynose",
+      "score": 0.009023338556289673
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": false,
+    "y_list": true,
+    "b_group1": true,
+    "b_ge_010": true
+   }
+  },
+  {
+   "file": "1-9841-A-13.wav",
+   "category": "crickets",
+   "source": "9841",
+   "git_blob": "03bf7ab7bcb890892fe7b88733861085ceb7f73e",
+   "credit": "- [1-9841-A.ogg]: clip derived from crickets near ftn2.mp3 (http://www.freesound.org/people/LS/sounds/9841/) by LS [CC-BY]",
+   "windows": [
+    {
+     "start_s": 0,
+     "y_top": {
+      "name": "Stream",
+      "score": 0.5384716391563416
+     },
+     "y_insect": {
+      "name": "Insect",
+      "score": 0.10303130745887756
+     },
+     "b_top": {
+      "group": "Birds",
+      "name": "Asian Barred Owlet",
+      "score": 0.07249832153320312
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Velarifictorus aspersus",
+      "score": 0.023226886987686157
+     }
+    },
+    {
+     "start_s": 3,
+     "y_top": {
+      "name": "Stream",
+      "score": 0.4670904278755188
+     },
+     "y_insect": null,
+     "b_top": {
+      "group": "Birds",
+      "name": "Asian Barred Owlet",
+      "score": 0.11599400639533997
+     },
+     "b_insect": {
+      "group": "Insects",
+      "name": "Loxoblemmus parabolicus",
+      "score": 0.018231451511383057
+     }
+    }
+   ],
+   "hits": {
+    "y_top1": false,
+    "y_list": true,
+    "b_group1": false,
+    "b_ge_010": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+  "noise": "1-17367-A-10.wav",
+  "target_snr_db": 15,
+  "selected": [
+    {
+      "id": "f6bdd1ff45f5125b-147",
+      "source": "WGH_0265_001_20181204_061000.flac",
+      "query": "replay-b0261a450bb26934",
+      "measured_snr_db": 15.0,
+      "model_status": "ambiguous",
+      "usable": true
+    },
+    {
+      "id": "0d12220270acea98-198",
+      "source": "WGH_0001_001_20181128_065000.flac",
+      "query": "replay-c9601dbfe9cbf80f",
+      "measured_snr_db": 15.0,
+      "model_status": "ambiguous",
+      "usable": true
+    },
+    {
+      "id": "68465d131785a008-162",
+      "source": "WGH_0359_006_20201212_091500.flac",
+      "query": "replay-d24a2a43bd7ca06f",
+      "measured_snr_db": 15.0,
+      "model_status": "unfamiliar",
+      "usable": true
+    },
+    {
+      "id": "39176e3280af1318-159",
+      "source": "WGH_0336_005_20200307_184000.flac",
+      "query": "replay-90956d7f2e3c3fa7",
+      "measured_snr_db": 15.0,
+      "model_status": "unfamiliar",
+      "usable": true
+    },
+    {
+      "id": "495a525fee6589ac-198",
+      "source": "WGH_0314_003_20201212_163500.flac",
+      "query": "replay-79442b6af9405c26",
+      "measured_snr_db": 15.0,
+      "model_status": "unfamiliar",
+      "usable": true
+    }
+  ],
+  "issues": [],
+  "eligible": 3,
+  "before_retrieved": 0,
+  "after_retrieved": 1,
+  "known_changes": 0,
+  "non_seed_changes": 0,
+  "queries": [
+    {
+      "id": "replay-b0261a450bb26934",
+      "seed": "f6bdd1ff45f5125b-147",
+      "seed_cosine": 0.41983,
+      "before": "ambiguous",
+      "after": "ambiguous",
+      "eligible": false,
+      "seed_match": false
+    },
+    {
+      "id": "replay-c9601dbfe9cbf80f",
+      "seed": "0d12220270acea98-198",
+      "seed_cosine": 0.52877,
+      "before": "ambiguous",
+      "after": "ambiguous",
+      "eligible": false,
+      "seed_match": false
+    },
+    {
+      "id": "replay-d24a2a43bd7ca06f",
+      "seed": "68465d131785a008-162",
+      "seed_cosine": 0.7952,
+      "before": "candidate",
+      "after": "candidate",
+      "eligible": true,
+      "seed_match": false
+    },
+    {
+      "id": "replay-90956d7f2e3c3fa7",
+      "seed": "39176e3280af1318-159",
+      "seed_cosine": 0.82722,
+      "before": "candidate",
+      "after": "candidate",
+      "eligible": true,
+      "seed_match": false
+    },
+    {
+      "id": "replay-79442b6af9405c26",
+      "seed": "495a525fee6589ac-198",
+      "seed_cosine": 0.95854,
+      "before": "candidate",
+      "after": "reference",
+      "eligible": true,
+      "seed_match": true
+    }
+  ],
+  "limitation": "Same-recording perturbations measure memory retrieval only. They do not measure independent species recognition or performance on unknowns. Eligible queries require usable audio and an unfamiliar model status."
+}

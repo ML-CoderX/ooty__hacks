@@ -1,0 +1,18 @@
+{
+  "windows": 199,
+  "recordings": 6,
+  "dataset": "FieldPack v4 development only",
+  "method": "Saved top five, center weight 2, usable immediate neighbors 1 each",
+  "top1": {
+    "original": 39,
+    "nearby": 45,
+    "gains": 10,
+    "losses": 4
+  },
+  "top5": {
+    "original": 81,
+    "nearby": 91,
+    "gains": 18,
+    "losses": 8
+  }
+}

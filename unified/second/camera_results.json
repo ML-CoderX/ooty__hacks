@@ -1,0 +1,461 @@
+{
+  "source": "https://huggingface.co/mgranberry/megadetector-v6-yolov10c-320-nhwc-fp16-onnx/resolve/main/model.onnx",
+  "sha256": {
+    "model.onnx": "621f35f0873121f3af3de9b280b3de39635270b4dcab51bd9dc20fc3a87e726f",
+    "species.onnx": "236f5be75be4781627b6d077dfdac541f173f11a38c2cb55836617950c556936",
+    "species.txt": "e0c41415d9b29dfd6d2e2494205d1197d28595cc6f69cb129495f9827155547e",
+    "cameras.csv": "55fbfbc61f807f82d73cc5eaad49aedb9ae6b3cc7217a81b5293b9100d8fbee0"
+  },
+  "license": "Third-party ONNX export. Model card says AGPL-3.0. Check rights before redistribution.",
+  "protocol": "FieldPack 16 development frames. Engine.classify vs top detection animal crop SpeciesNet top-1, no boxes scored as empty only for evaluation, otherwise non-animal label if no animals. Northern raccoon mapped to raccoon and blank to empty. 320 pixel letterbox plus halves for >=2:1 images. Fixed 0.25 score, 0.45 class NMS, limit 12. No box labels, no localization/count metric. CPU 4 threads. Warm medians omit first frame per method. Baseline excludes engine initialization. Experimental, not default.",
+  "correct_of_16_and_timings": {
+    "baseline": 12,
+    "expanded": 10,
+    "baseline_ms_warm_median": 877.13,
+    "elapsed_ms_warm_median": 561.7
+  },
+  "records": [
+    {
+      "filename": "594846bb-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "raccoon",
+      "expanded": "raccoon",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.26796875,
+            0.3015021459227468,
+            0.419921875,
+            0.44420600858369097
+          ],
+          "label": "animal",
+          "score": 0.496826171875,
+          "species": [
+            {
+              "name": "Northern Raccoon",
+              "score": 0.6488675475120544
+            },
+            {
+              "name": "Blank",
+              "score": 0.2709435224533081
+            },
+            {
+              "name": "Wild Boar",
+              "score": 0.007874952629208565
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 2170.49,
+      "baseline": "raccoon",
+      "baseline_ms": 914.23
+    },
+    {
+      "filename": "5965a98a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "raccoon",
+      "expanded": "raccoon",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.60234375,
+            0.45493562231759654,
+            0.80859375,
+            0.6706008583690987
+          ],
+          "label": "animal",
+          "score": 0.83447265625,
+          "species": [
+            {
+              "name": "Northern Raccoon",
+              "score": 0.3685269057750702
+            },
+            {
+              "name": "Collared Peccary",
+              "score": 0.0789155662059784
+            },
+            {
+              "name": "Yellow-Backed Duiker",
+              "score": 0.07360584288835526
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 534.96,
+      "baseline": "raccoon",
+      "baseline_ms": 977.55
+    },
+    {
+      "filename": "59f5ffdb-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "raccoon",
+      "expanded": "raccoon",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.49062500000000003,
+            0.7642167381974249,
+            0.8484375,
+            0.9997317596566523
+          ],
+          "label": "animal",
+          "score": 0.88427734375,
+          "species": [
+            {
+              "name": "Northern Raccoon",
+              "score": 0.9974097609519958
+            },
+            {
+              "name": "American Black Bear",
+              "score": 0.0012304268311709166
+            },
+            {
+              "name": "Eurasian Badger",
+              "score": 0.0003321501426398754
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 561.7,
+      "baseline": "raccoon",
+      "baseline_ms": 790.84
+    },
+    {
+      "filename": "59adfd54-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "raccoon",
+      "expanded": "empty",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 94.15,
+      "baseline": "raccoon",
+      "baseline_ms": 727.31
+    },
+    {
+      "filename": "58d61304-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "bobcat",
+      "expanded": "ocelot",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.31953125,
+            0.6180257510729614,
+            0.39921875,
+            0.7800429184549356
+          ],
+          "label": "animal",
+          "score": 0.3515625,
+          "species": [
+            {
+              "name": "Ocelot",
+              "score": 0.106671042740345
+            },
+            {
+              "name": "Blank",
+              "score": 0.055154599249362946
+            },
+            {
+              "name": "Human",
+              "score": 0.047892238944768906
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 574.01,
+      "baseline": "bobcat",
+      "baseline_ms": 803.43
+    },
+    {
+      "filename": "598497ca-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "bobcat",
+      "expanded": "white-tailed deer",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.6986328125,
+            0.4916845493562232,
+            0.8435546875000001,
+            0.6478004291845494
+          ],
+          "label": "animal",
+          "score": 0.833984375,
+          "species": [
+            {
+              "name": "White-Tailed Deer",
+              "score": 0.13958801329135895
+            },
+            {
+              "name": "Wild Boar",
+              "score": 0.13766182959079742
+            },
+            {
+              "name": "Human",
+              "score": 0.07100655138492584
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 589.63,
+      "baseline": "bobcat",
+      "baseline_ms": 990.99
+    },
+    {
+      "filename": "5a2177da-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "bobcat",
+      "expanded": "empty",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 101.21,
+      "baseline": "empty",
+      "baseline_ms": 817.2
+    },
+    {
+      "filename": "5a24a844-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "bobcat",
+      "expanded": "bobcat",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.12822265625,
+            0.599785407725322,
+            0.47724609375,
+            0.851931330472103
+          ],
+          "label": "animal",
+          "score": 0.8720703125,
+          "species": [
+            {
+              "name": "Bobcat",
+              "score": 0.9581894874572754
+            },
+            {
+              "name": "Iberian Lynx",
+              "score": 0.022791216149926186
+            },
+            {
+              "name": "Canada Lynx",
+              "score": 0.010323163121938705
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 629.07,
+      "baseline": "bobcat",
+      "baseline_ms": 994.45
+    },
+    {
+      "filename": "5949ceb1-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "coyote",
+      "expanded": "coyote",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.2275390625,
+            0.3135729613733905,
+            0.3169921875,
+            0.5598175965665236
+          ],
+          "label": "animal",
+          "score": 0.3740234375,
+          "species": [
+            {
+              "name": "Coyote",
+              "score": 0.6056724786758423
+            },
+            {
+              "name": "Culpeo",
+              "score": 0.07389258593320847
+            },
+            {
+              "name": "Canis Species",
+              "score": 0.07334157079458237
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 667.62,
+      "baseline": "coyote",
+      "baseline_ms": 1138.13
+    },
+    {
+      "filename": "59c80534-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "coyote",
+      "expanded": "coyote",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.29482421875,
+            0.4399141630901288,
+            0.54267578125,
+            0.7221030042918455
+          ],
+          "label": "animal",
+          "score": 0.88720703125,
+          "species": [
+            {
+              "name": "Coyote",
+              "score": 0.9287469983100891
+            },
+            {
+              "name": "Grey Wolf",
+              "score": 0.03254631906747818
+            },
+            {
+              "name": "Canis Species",
+              "score": 0.008920116350054741
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 701.8,
+      "baseline": "coyote",
+      "baseline_ms": 976.66
+    },
+    {
+      "filename": "59cf474c-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "coyote",
+      "expanded": "empty",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 114.21,
+      "baseline": "coyote",
+      "baseline_ms": 894.6
+    },
+    {
+      "filename": "59929225-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "coyote",
+      "expanded": "coyote",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.53359375,
+            0.26810622317596566,
+            0.7328125,
+            0.5173015021459227
+          ],
+          "label": "animal",
+          "score": 0.8916015625,
+          "species": [
+            {
+              "name": "Coyote",
+              "score": 0.8510791659355164
+            },
+            {
+              "name": "Grey Fox",
+              "score": 0.040643155574798584
+            },
+            {
+              "name": "Canine Family",
+              "score": 0.031246257945895195
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 669.86,
+      "baseline": "coyote",
+      "baseline_ms": 877.13
+    },
+    {
+      "filename": "58a6e5f1-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "empty",
+      "expanded": "empty",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 96.87,
+      "baseline": "bobcat",
+      "baseline_ms": 925.85
+    },
+    {
+      "filename": "59817950-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "empty",
+      "expanded": "empty",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 93.0,
+      "baseline": "rabbit and hare family",
+      "baseline_ms": 743.84
+    },
+    {
+      "filename": "598624a6-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "empty",
+      "expanded": "human",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [
+        {
+          "box": [
+            0.4951171875,
+            0.0623658798283262,
+            0.6064453125,
+            0.4279774678111588
+          ],
+          "label": "animal",
+          "score": 0.300537109375,
+          "species": [
+            {
+              "name": "Human",
+              "score": 0.9940112233161926
+            },
+            {
+              "name": "Blank",
+              "score": 0.0033615101128816605
+            },
+            {
+              "name": "Domestic Dog",
+              "score": 0.001174734439700842
+            }
+          ]
+        }
+      ],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 633.59,
+      "baseline": "human",
+      "baseline_ms": 679.89
+    },
+    {
+      "filename": "59d8eb5e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "truth": "empty",
+      "expanded": "empty",
+      "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+      "mode": "detector",
+      "regions": [],
+      "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+      "elapsed_ms": 109.23,
+      "baseline": "empty",
+      "baseline_ms": 645.56
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "summary": {
+    "top1": 2,
+    "top3": 5,
+    "frames": 16,
+    "warm_median_ms": 95.71000000000001,
+    "vocabulary": 100
+  },
+  "source": "https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523",
+  "sha256": {
+    "labels.npz": "2a813c0e9e1b66ed4b66a6d5c8ffba7dfa0a927c21ebcb56dad34c967908c13f",
+    "prepare.py": "cf9065664fc15e581dcc19ad99882c642e94b916cb9cd74b0a35ffd29119b771",
+    "vision.onnx": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+  },
+  "protocol": "Fixed list, three prompt templates per class, normalized mean vectors. Cosine similarity, no calibration or rejection. FieldPack 16 development frames, exact category ignoring case. Separate chital example run first, excluded from summary. Center crop may miss peripheral and small animals. No detection or count.",
+  "example": {
+    "file": "chital-test.jpg",
+    "guesses": [
+      {
+        "name": "Sambar deer",
+        "score": 0.3180752396583557
+      },
+      {
+        "name": "Waterbuck",
+        "score": 0.3164306879043579
+      },
+      {
+        "name": "Red deer",
+        "score": 0.3144565224647522
+      }
+    ],
+    "elapsed_ms": 446.53
+  },
+  "records": [
+    {
+      "truth": "raccoon",
+      "file": "594846bb-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Bobcat",
+          "score": 0.2878064513206482
+        },
+        {
+          "name": "Otter",
+          "score": 0.28581923246383667
+        },
+        {
+          "name": "Hog deer",
+          "score": 0.2853355407714844
+        }
+      ],
+      "elapsed_ms": 75.65
+    },
+    {
+      "truth": "raccoon",
+      "file": "5965a98a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Opossum",
+          "score": 0.3034462034702301
+        },
+        {
+          "name": "Badger",
+          "score": 0.30071645975112915
+        },
+        {
+          "name": "Rat",
+          "score": 0.29843422770500183
+        }
+      ],
+      "elapsed_ms": 94.48
+    },
+    {
+      "truth": "raccoon",
+      "file": "59f5ffdb-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Wild boar",
+          "score": 0.30117568373680115
+        },
+        {
+          "name": "Hog deer",
+          "score": 0.3000892996788025
+        },
+        {
+          "name": "Badger",
+          "score": 0.29989129304885864
+        }
+      ],
+      "elapsed_ms": 82.74
+    },
+    {
+      "truth": "raccoon",
+      "file": "59adfd54-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Owl",
+          "score": 0.27891385555267334
+        },
+        {
+          "name": "Sloth bear",
+          "score": 0.27835291624069214
+        },
+        {
+          "name": "Crow",
+          "score": 0.2779194712638855
+        }
+      ],
+      "elapsed_ms": 77.91
+    },
+    {
+      "truth": "bobcat",
+      "file": "58d61304-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Snow leopard",
+          "score": 0.29722627997398376
+        },
+        {
+          "name": "Bobcat",
+          "score": 0.2955055832862854
+        },
+        {
+          "name": "Ocelot",
+          "score": 0.28635627031326294
+        }
+      ],
+      "elapsed_ms": 83.4
+    },
+    {
+      "truth": "bobcat",
+      "file": "598497ca-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Bobcat",
+          "score": 0.292222261428833
+        },
+        {
+          "name": "Raccoon",
+          "score": 0.29168298840522766
+        },
+        {
+          "name": "Sloth bear",
+          "score": 0.29020562767982483
+        }
+      ],
+      "elapsed_ms": 90.16
+    },
+    {
+      "truth": "bobcat",
+      "file": "5a2177da-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Sloth bear",
+          "score": 0.2859274744987488
+        },
+        {
+          "name": "Otter",
+          "score": 0.2847896218299866
+        },
+        {
+          "name": "Striped skunk",
+          "score": 0.2812691628932953
+        }
+      ],
+      "elapsed_ms": 88.69
+    },
+    {
+      "truth": "bobcat",
+      "file": "5a24a844-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Bobcat",
+          "score": 0.2852425277233124
+        },
+        {
+          "name": "Coyote",
+          "score": 0.28481370210647583
+        },
+        {
+          "name": "Lynx",
+          "score": 0.28191089630126953
+        }
+      ],
+      "elapsed_ms": 86.97
+    },
+    {
+      "truth": "coyote",
+      "file": "5949ceb1-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Bobcat",
+          "score": 0.29895591735839844
+        },
+        {
+          "name": "Snow leopard",
+          "score": 0.290374219417572
+        },
+        {
+          "name": "White-tailed deer",
+          "score": 0.2901647984981537
+        }
+      ],
+      "elapsed_ms": 96.94
+    },
+    {
+      "truth": "coyote",
+      "file": "59c80534-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Opossum",
+          "score": 0.30591168999671936
+        },
+        {
+          "name": "Bobcat",
+          "score": 0.305257111787796
+        },
+        {
+          "name": "Coyote",
+          "score": 0.3051309585571289
+        }
+      ],
+      "elapsed_ms": 118.06
+    },
+    {
+      "truth": "coyote",
+      "file": "59cf474c-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Monitor lizard",
+          "score": 0.28849828243255615
+        },
+        {
+          "name": "Crocodile",
+          "score": 0.28491097688674927
+        },
+        {
+          "name": "Peacock",
+          "score": 0.282498836517334
+        }
+      ],
+      "elapsed_ms": 123.56
+    },
+    {
+      "truth": "coyote",
+      "file": "59929225-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Bobcat",
+          "score": 0.3030988276004791
+        },
+        {
+          "name": "Coyote",
+          "score": 0.30059003829956055
+        },
+        {
+          "name": "Red fox",
+          "score": 0.2990323305130005
+        }
+      ],
+      "elapsed_ms": 111.96
+    },
+    {
+      "truth": "empty",
+      "file": "58a6e5f1-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Bobcat",
+          "score": 0.2884828448295593
+        },
+        {
+          "name": "Coyote",
+          "score": 0.2829144299030304
+        },
+        {
+          "name": "Rat",
+          "score": 0.28117281198501587
+        }
+      ],
+      "elapsed_ms": 109.96
+    },
+    {
+      "truth": "empty",
+      "file": "59817950-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Rabbit",
+          "score": 0.2854042649269104
+        },
+        {
+          "name": "Otter",
+          "score": 0.2844579517841339
+        },
+        {
+          "name": "Badger",
+          "score": 0.28403574228286743
+        }
+      ],
+      "elapsed_ms": 118.28
+    },
+    {
+      "truth": "empty",
+      "file": "598624a6-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Bobcat",
+          "score": 0.2787604331970215
+        },
+        {
+          "name": "Peacock",
+          "score": 0.27830812335014343
+        },
+        {
+          "name": "Monitor lizard",
+          "score": 0.27647802233695984
+        }
+      ],
+      "elapsed_ms": 182.37
+    },
+    {
+      "truth": "empty",
+      "file": "59d8eb5e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "guesses": [
+        {
+          "name": "Bobcat",
+          "score": 0.2989480793476105
+        },
+        {
+          "name": "Striped skunk",
+          "score": 0.29076799750328064
+        },
+        {
+          "name": "Coyote",
+          "score": 0.2898745834827423
+        }
+      ],
+      "elapsed_ms": 306.64
+    }
+  ]
+}

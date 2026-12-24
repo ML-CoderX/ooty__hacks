@@ -1,0 +1,74 @@
+{
+  "version": "session03-v1",
+  "working_space_gib": 25,
+  "pilot_space_gib": 1,
+  "seed": 303,
+  "western": {
+    "record_id": 16881041,
+    "version": "1",
+    "doi": "10.5281/zenodo.16881041",
+    "url": "https://zenodo.org/records/16881041",
+    "api": "https://zenodo.org/api/records/16881041",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Vijay Ramesh, Stefan Kahl, Viral Joshi, Meghana Srivathsa, Akshay Anand, Chiti Arvind, Harikrishnan CP, Suyash Sawant, Robin V V, and Holger Klinck. Western Ghats soundscapes, version 1 (2025).",
+    "files": {
+      "soundscape_data.zip": [
+        9492839299,
+        "md5:9e11b69283678cd426d267a598c667e2"
+      ],
+      "annotation.csv": [
+        1900854,
+        "md5:182546495037a4d4fe4c88323a15c32b"
+      ],
+      "species.csv": [
+        5499,
+        "md5:36ee4fc9fea4c32dc11be987d7b6c030"
+      ],
+      "recording_location.txt": [
+        205,
+        "md5:cfa9c5703dfd69f9fb9960b7abfd0d2a"
+      ],
+      "description.pdf": [
+        142512,
+        "md5:688e2b4dd65bac3c8f7c15f7be152e4a"
+      ]
+    },
+    "expected": {
+      "recordings": 1115,
+      "annotations": 30324,
+      "species": 116,
+      "site_codes": 45
+    },
+    "minimum_hours": 79,
+    "acquisition": "Zenodo labelled archive only"
+  },
+  "esc": {
+    "minimum_admitted_categories": 45,
+    "version": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+    "url": "https://github.com/karolpiczak/ESC-50",
+    "doi": "10.1145/2733373.2806390",
+    "archive_url": "https://codeload.github.com/karolpiczak/ESC-50/zip/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+    "tree": "9ea9d1ecbba679ed67e0ddd4b0c2008d01e578df",
+    "audio_tree": "32c077ac1bb99412a1c03394ab086a370b4cbc17",
+    "audio_tree_url": "https://api.github.com/repos/karolpiczak/ESC-50/git/trees/32c077ac1bb99412a1c03394ab086a370b4cbc17",
+    "metadata_blob": "a5e6b65627d6a8a9fe937a112836230bd54b380d",
+    "license_blob": "7b7f93640c5d9c62c67bdd68a509991b4db61fbd",
+    "license_url": "https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE",
+    "attribution": "Karol J. Piczak, ESC: Dataset for Environmental Sound Classification (2015). Per-clip Freesound attribution is in the pinned LICENSE.",
+    "expected": {
+      "recordings": 2000,
+      "categories": 50,
+      "fold_count": 5
+    }
+  },
+  "preprocessing": {
+    "contract": "existing production BirdNET+ audio input, informational only",
+    "sample_rate_hz": 32000,
+    "channels": "mean to mono",
+    "resample": "FFT",
+    "window_seconds": 3,
+    "window_overlap_seconds": 0,
+    "truth": "verified positive intervals only; unannotated pairs have no negative truth"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model": "BirdNET+ V3.0.1 Global 12K FP16 pruned ONNX",
+  "publisher": "The BirdNET Team",
+  "publisher_release": "https://doi.org/10.5281/zenodo.24362980",
+  "license": "Apache-2.0",
+  "private_project_package": true,
+  "acceptable_use": "https://zenodo.org/records/24362980/preview/ACCEPTABLE_USE.txt",
+  "files": {
+    "bird.onnx": {
+      "sha256": "feadeccc84feb021aeb9c51ec5288f6f5bd7065fe3773e2d48a69ea8a26b412a",
+      "publisher_md5": "6b42d8905f25f856fb8ad91544138914"
+    },
+    "labels.csv": {
+      "sha256": "88d976477fac81127ac8ac4c215c37749d0a6537944112ea606d321317cb7640",
+      "publisher_md5": "bb25847af8a581e1382081382f01e762"
+    }
+  },
+  "input": {
+    "name": "input",
+    "type": "float32",
+    "graph_shape": ["batch_size", "samples"],
+    "sample_rate_hz": 32000,
+    "window_samples": 96000,
+    "channels": 1
+  },
+  "outputs": {
+    "predictions": {"type": "float32", "width": 11725, "graph_operator": "Sigmoid", "calibrated": false},
+    "embeddings": {"type": "float32", "width": 1280, "saved_normalization": "l2"}
+  },
+  "biological_inventory": {
+    "Aves": 9788,
+    "Insecta": 802,
+    "Amphibia": 649,
+    "Mammalia": 419,
+    "Actinopterygii": 35,
+    "Reptilia": 15,
+    "Arachnida": 1
+  },
+  "environmental_inventory": 16,
+  "vocabulary": "Exact published row order, BirdNET IDs, scientific and localized common names, taxon_group, iNaturalist IDs and eBird codes when available"
+}

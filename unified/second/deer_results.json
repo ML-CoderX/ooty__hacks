@@ -1,0 +1,51 @@
+{
+  "model": "MegaDetector v6 YOLOv10c FP16 + SpeciesNet",
+  "mode": "detector",
+  "regions": [],
+  "note": "Up to 12 candidate boxes. Scores are uncalibrated. Misses and duplicate detections are possible.",
+  "elapsed_ms": 575.37,
+  "taxa": [
+    {
+      "group": "Mammals",
+      "name": "Waterbuck",
+      "score": 0.27406829595565796
+    },
+    {
+      "group": "Deer",
+      "name": "Cervidae Family",
+      "score": 0.05661496892571449
+    },
+    {
+      "group": "Birds",
+      "name": "Indian Peafowl",
+      "score": 0.0023476723581552505
+    },
+    {
+      "group": "Reptiles",
+      "name": "Crocodile",
+      "score": 7.195632497314364e-05
+    },
+    {
+      "group": "Amphibians",
+      "name": "Frogs",
+      "score": 3.440511500230059e-05
+    },
+    {
+      "group": "Insects",
+      "name": "Insect",
+      "score": 2.2368500140146352e-05
+    },
+    {
+      "group": "Arachnids",
+      "name": "Paloma Dwarf",
+      "score": 2.8245317480468657e-06
+    }
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Chital_(Axis_axis)_doe_(20544639006).jpg",
+  "sha256": "32eccb1951c80f4c70eb5e62cafc887fa2b48690c30576950792d89faa316c22",
+  "author": "Bernard DUPONT",
+  "license": "CC BY-SA 2.0",
+  "reference": "Chital (Axis axis)",
+  "evaluation": "One external example only. Positive control, not an accuracy estimate.",
+  "total_ms": 4314
+}
