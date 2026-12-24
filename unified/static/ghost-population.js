@@ -1,7 +1,7 @@
 (() => {
   const elements = Object.fromEntries([
     'run', 'status', 'results', 'cohort', 'region', 'site', 'species',
-    'columns', 'rows', 'count', 'pagination', 'prev', 'next',
+    'columns', 'rows', 'count', 'summary', 'cal-note', 'reset', 'pagination', 'prev', 'next',
   ].map(name => [name, document.getElementById(`ghost-${name}`)]));
   const pageSize = 20;
   const percent = new Intl.NumberFormat(undefined, {style: 'percent', maximumFractionDigits: 1});
@@ -17,10 +17,10 @@
     if (values.includes(selected)) select.value = selected;
   }
 
-  function cell(row, tag, value) {
+  function cell(parent, tag, value) {
     const element = document.createElement(tag);
     element.textContent = value;
-    row.append(element);
+    parent.append(element);
     return element;
   }
 
@@ -44,9 +44,10 @@
     const fragment = document.createDocumentFragment();
     for (const item of rows.slice(first, first + pageSize)) {
       const row = document.createElement('tr');
-      cell(row, 'th', item.site_id).scope = 'row';
-      cell(row, 'td', item.region);
-      cell(row, 'td', item.cohort);
+      const site = cell(row, 'th', item.site_id);
+      site.scope = 'row';
+      const location = cell(site, 'span', `${item.region} · ${item.cohort}`);
+      location.className = 'ghost-site-context';
       cell(row, 'td', item.species_id);
       for (const probability of item.probabilities) {
         const entry = cell(row, 'td', percent.format(probability));
@@ -61,13 +62,21 @@
     }
     if (!rows.length) {
       const empty = document.createElement('tr');
-      cell(empty, 'td', 'No predictions match these filters.').colSpan = 4 + waves.length;
+      const message = cell(empty, 'td', 'No matching predictions. Reset filters to see all BLIND sites.');
+      message.className = 'ghost-empty';
+      message.colSpan = 2 + waves.length;
       fragment.append(empty);
     }
     elements.rows.replaceChildren(fragment);
     elements.count.textContent = rows.length
       ? `${number.format(first + 1)}–${number.format(Math.min(first + pageSize, rows.length))} of ${number.format(rows.length)} site–species pairs`
       : '0 site–species pairs';
+    const sites = new Set(rows.map(item => item.site_id)).size;
+    const species = new Set(rows.map(item => item.species_id)).size;
+    elements.summary.textContent = `${number.format(sites)} ${sites === 1 ? 'site' : 'sites'} · ${number.format(species)} species · ${number.format(rows.length * waves.length)} estimates`;
+    elements['cal-note'].hidden = elements.cohort.value === 'BLIND';
+    elements.reset.disabled = elements.cohort.value === 'BLIND' &&
+      !elements.region.value && !elements.site.value && !elements.species.value;
     elements.pagination.hidden = pages <= 1;
     elements.prev.disabled = page === 0;
     elements.next.disabled = page === pages - 1;
@@ -77,7 +86,7 @@
     elements.run.disabled = true;
     elements.results.setAttribute('aria-busy', 'true');
     elements.status.removeAttribute('data-error');
-    elements.status.textContent = 'Running occupancy model…';
+    elements.status.textContent = populations.length ? 'Running occupancy model…' : 'Running the local model. The first run may take about a minute.';
     try {
       const response = await fetch('/api/ghost-population', {method, cache: 'no-store'});
       const result = await response.json();
@@ -94,7 +103,7 @@
       refreshSites();
       render();
       elements.results.hidden = false;
-      elements.status.textContent = '';
+      elements.status.textContent = method === 'POST' ? 'Model run complete.' : '';
     } catch (error) {
       elements.status.setAttribute('data-error', '');
       const message = error instanceof Error ? error.message : '';
@@ -108,10 +117,20 @@
   for (const filter of [elements.cohort, elements.region, elements.site, elements.species]) {
     filter.addEventListener('change', () => {
       page = 0;
-      refreshSites();
+      if (filter === elements.cohort || filter === elements.region) refreshSites();
       render();
     });
   }
+  elements.reset.addEventListener('click', () => {
+    elements.cohort.value = 'BLIND';
+    elements.region.value = '';
+    elements.site.value = '';
+    elements.species.value = '';
+    page = 0;
+    refreshSites();
+    render();
+    elements.cohort.focus();
+  });
   elements.prev.addEventListener('click', () => { page -= 1; render(); });
   elements.next.addEventListener('click', () => { page += 1; render(); });
   elements.run.addEventListener('click', () => run('POST'));

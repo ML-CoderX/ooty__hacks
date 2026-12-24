@@ -52,13 +52,24 @@ def overview() -> str:
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shola Signal · Field intelligence</title><link rel="stylesheet" href="/unified/shell.css"></head>
 <body class="ss-page ss-overview" data-view="overview">{shell("overview")}
 <main class="ss-main">
-<section class="ss-hero"><div class="ss-hero-copy"><p class="ss-kicker">Western Ghats field intelligence</p><h1>Listen to the forest.</h1><p>Explore recordings, camera evidence and emerging signals from the field.</p>
-<div class="ss-actions"><a class="ss-primary" href="/surveys?tour=1">Start field tour <span aria-hidden="true">↗</span></a><a class="ss-link" id="overview-open" href="/surveys">Open survey</a></div></div><div class="ss-hero-caption">Field archive <span id="active-survey">Loading survey…</span></div></section>
-<section class="ss-metrics" id="overview-metrics" aria-label="Survey metrics" aria-live="polite"></section>
-<p class="ss-example-label">FieldPack examples &nbsp; · &nbsp; <a href="/surveys?check=1&amp;survey=fieldpack-v4&amp;event=bbfe86fc82ae43c1-0" style="color:inherit">Cross-check field evidence ↗</a></p>
-<div class="ss-evidence-grid"><section class="ss-panel" id="overview-listening"><h2>Listening station</h2><div class="ss-panel-body">Loading recordings…</div><a href="/listen">Open listening</a></section>
-<section class="ss-panel" id="overview-wildlife"><h2>Wildlife evidence</h2><div class="ss-panel-body">Loading field evidence…</div><a href="/wildlife">Inspect wildlife</a></section>
-<section class="ss-panel" id="overview-discovery"><h2>Discovery leads</h2><div class="ss-panel-body">Loading registry…</div><a href="/discovery">Open discovery</a></section></div>
+<section class="ss-hero" aria-labelledby="overview-title">
+  <div class="ss-hero-copy"><h1 id="overview-title">Listen to the forest.</h1><p>Explore recordings, camera evidence and emerging signals from the Western Ghats.</p>
+  <div class="ss-actions"><a class="ss-primary" href="/surveys?tour=1">Start field tour</a><a class="ss-link" id="overview-open" href="/surveys">Open survey</a></div></div>
+</section>
+<section class="ss-survey-summary" aria-label="Active survey">
+  <div class="ss-survey-name"><span>Active survey</span><h2 id="active-survey">Loading survey…</h2></div>
+  <div class="ss-metrics" id="overview-metrics" aria-label="Survey metrics" aria-live="polite"><p>Loading survey metrics…</p></div>
+</section>
+<section class="ss-feature" aria-labelledby="overview-occupancy">
+  <div><h2 id="overview-occupancy">Ghost Population</h2><p>Compare estimated species presence across four survey waves.</p></div>
+  <a class="ss-secondary" href="/ghost-population">View occupancy</a>
+</section>
+<section class="ss-examples" aria-labelledby="overview-examples">
+  <div class="ss-section-heading"><h2 id="overview-examples">FieldPack examples</h2><a class="ss-link" href="/surveys?check=1&amp;survey=fieldpack-v4&amp;event=bbfe86fc82ae43c1-0">Cross-check field evidence</a></div>
+  <div class="ss-evidence-grid"><section class="ss-panel" id="overview-listening"><h3>Listening station</h3><div class="ss-panel-body">Loading recordings…</div><a href="/listen">Open listening</a></section>
+  <section class="ss-panel" id="overview-wildlife"><h3>Wildlife evidence</h3><div class="ss-panel-body">Loading field evidence…</div><a href="/wildlife">Inspect wildlife</a></section>
+  <section class="ss-panel" id="overview-discovery"><h3>Discovery leads</h3><div class="ss-panel-body">Loading registry…</div><a href="/discovery">Open discovery</a></section></div>
+</section>
 <p id="model-status" role="status"></p></main><script src="/unified/overview.js" defer></script><script src="/unified/models.js" defer></script></body></html>'''
 
 
@@ -73,28 +84,32 @@ def ghost_population() -> str:
     <div><h1>Ghost Population</h1><p>Species occupancy estimates from synthetic survey data.</p></div>
     <button id="ghost-run" class="ss-primary" type="button">Run model offline</button>
   </header>
-  <p id="ghost-status" role="status"></p>
+  <p id="ghost-status" role="status">Preparing occupancy predictions…</p>
   <noscript><p>Enable JavaScript to run the model and browse predictions.</p></noscript>
   <section id="ghost-results" aria-labelledby="ghost-table-title" hidden>
     <div class="ghost-controls">
-      <h2 id="ghost-table-title">Occupancy by survey wave</h2>
+      <div class="ghost-controls-heading">
+        <h2 id="ghost-table-title">Occupancy by survey wave</h2>
+        <div class="ghost-controls-meta"><p id="ghost-summary"></p><button id="ghost-reset" class="ss-secondary" type="button" disabled>Reset filters</button></div>
+      </div>
       <div class="ghost-filters">
         <label>Cohort <select id="ghost-cohort"><option value="BLIND">BLIND sites</option><option value="CAL">CAL sites</option><option value="">All sites</option></select></label>
         <label>Region <select id="ghost-region"><option value="">All regions</option></select></label>
         <label>Site <select id="ghost-site"><option value="">All sites</option></select></label>
         <label>Species <select id="ghost-species"><option value="">All species</option></select></label>
       </div>
+      <p id="ghost-cal-note" hidden>CAL sites were used to train the installed model.</p>
     </div>
     <div class="ghost-table-scroll" tabindex="0" role="region" aria-labelledby="ghost-table-title">
       <table class="ghost-table" aria-labelledby="ghost-table-title">
-        <thead><tr id="ghost-columns"><th scope="col">Site</th><th scope="col">Region</th><th scope="col">Cohort</th><th scope="col">Species</th></tr></thead>
+        <thead><tr id="ghost-columns"><th scope="col" class="ghost-site-column">Site</th><th scope="col" class="ghost-species-column">Species</th></tr></thead>
         <tbody id="ghost-rows"></tbody>
       </table>
     </div>
     <footer class="ghost-footer">
       <span id="ghost-count" aria-live="polite"></span>
-      <div class="ghost-pagination" id="ghost-pagination" aria-label="Prediction pages">
-        <button type="button" id="ghost-prev">Previous</button><button type="button" id="ghost-next">Next</button>
+      <div class="ghost-pagination" id="ghost-pagination" role="group" aria-label="Prediction pages">
+        <button class="ss-secondary" type="button" id="ghost-prev">Previous</button><button class="ss-secondary" type="button" id="ghost-next">Next</button>
       </div>
     </footer>
   </section>
